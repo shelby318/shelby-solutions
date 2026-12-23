@@ -37,15 +37,15 @@
   .masthead-inner{position:relative;padding-bottom:8px}
 
   nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;color:#fff}
-  .brand{font-weight:800;font-size:1.12rem;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+  .brand{font-weight:800;font-size:1.5rem;letter-spacing:-.02em;color:#fff;white-space:nowrap}
   .brand span{opacity:.75;font-weight:600}
   .nav-links{display:flex;gap:22px;font-size:.95rem;font-weight:600;white-space:nowrap}
   .nav-links a{color:#fff;opacity:.92}
   .nav-links a:hover{opacity:1;text-decoration:none}
   @media(max-width:640px){
-    nav{gap:10px}
-    .brand{font-size:.98rem}
-    .nav-links{gap:12px;font-size:.85rem}
+    nav{flex-direction:column;align-items:flex-start;gap:6px}
+    .brand{font-size:1.45rem}
+    .nav-links{gap:16px;font-size:.88rem}
     .nav-links a:nth-child(2){display:none}
     .masthead::before{height:44%}
   }
@@ -54,7 +54,7 @@
   .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:44px 0 30px}
   @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:30px}}
   .hero h1{
-    font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;
+    font-size:clamp(1.55rem,4.2vw,2.6rem);line-height:1.12;letter-spacing:-.03em;font-weight:800;
   }
   .hero p.lead{margin-top:18px;font-size:1.12rem;color:var(--muted);max-width:34em}
   .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
@@ -321,17 +321,17 @@
     <p class="section-lead">Rentang di bawah ini harga pembuka untuk proyek perdana.
       Harga akhir disepakati lewat email sebelum pekerjaan dimulai, mengikuti kebutuhan Anda.</p>
     <div class="price-list">
-      <div class="price-row"><h3>Video Shorts</h3><span class="price">Rp20.000–50.000</span>
+      <div class="price-row"><h3>Video Shorts</h3><span class="price">Rp10.000–25.000</span>
         <p>Satu video pendek siap terbit untuk usaha atau kreator.</p></div>
-      <div class="price-row"><h3>Paket 5 video</h3><span class="price">Rp90.000–200.000</span>
+      <div class="price-row"><h3>Paket 5 video</h3><span class="price">Rp45.000–100.000</span>
         <p>Lima video pendek dalam satu paket pesanan.</p></div>
-      <div class="price-row"><h3>Aplikasi Android sederhana</h3><span class="price">Rp150.000–500.000</span>
+      <div class="price-row"><h3>Aplikasi Android sederhana</h3><span class="price">Rp75.000–250.000</span>
         <p>Aplikasi Android mengikuti kebutuhan usaha Anda.</p></div>
-      <div class="price-row"><h3>Halaman alat web</h3><span class="price">Rp100.000–300.000</span>
+      <div class="price-row"><h3>Halaman alat web</h3><span class="price">Rp50.000–150.000</span>
         <p>Satu halaman web berisi alat yang bisa langsung dipakai.</p></div>
-      <div class="price-row"><h3>Produk digital</h3><span class="price">Rp10.000–50.000</span>
+      <div class="price-row"><h3>Produk digital</h3><span class="price">Rp5.000–25.000</span>
         <p>Produk digital siap pakai sesuai pesanan.</p></div>
-      <div class="price-row"><h3>Konsultasi online</h3><span class="price">Rp25.000–50.000<span style="font-weight:600;color:var(--faint)">/sesi</span></span>
+      <div class="price-row"><h3>Konsultasi online</h3><span class="price">Rp12.500–25.000<span style="font-weight:600;color:var(--faint)">/sesi</span></span>
         <p>Satu sesi konsultasi online soal kebutuhan digital Anda.</p></div>
     </div>
     <p class="price-note">Pembayaran lewat transfer atau tunai, disepakati sebelum pekerjaan dimulai.</p>
@@ -414,12 +414,12 @@
         <input id="fName" name="name" type="text" autocomplete="name" placeholder="Nama">
         <label for="fService">Yang Anda butuhkan</label>
         <select id="fService" name="service">
-          <option>Video Shorts — Rp20.000–50.000</option>
-          <option>Paket 5 video — Rp90.000–200.000</option>
-          <option>Aplikasi Android sederhana — Rp150.000–500.000</option>
-          <option>Halaman alat web — Rp100.000–300.000</option>
-          <option>Produk digital — Rp10.000–50.000</option>
-          <option>Konsultasi online — Rp25.000–50.000/sesi</option>
+          <option>Video Shorts — Rp10.000–25.000</option>
+          <option>Paket 5 video — Rp45.000–100.000</option>
+          <option>Aplikasi Android sederhana — Rp75.000–250.000</option>
+          <option>Halaman alat web — Rp50.000–150.000</option>
+          <option>Produk digital — Rp5.000–25.000</option>
+          <option>Konsultasi online — Rp12.500–25.000/sesi</option>
           <option>Lainnya, saya ceritakan di bawah</option>
         </select>
         <label for="fNeed">Kebutuhan Anda</label>
