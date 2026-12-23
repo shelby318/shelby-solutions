@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelby Solutions — Produk Digital yang Dibuat Mengikuti Kebutuhan Anda</title>
+<meta name="description" content="Shelby Solutions menyediakan jasa produk digital untuk usaha dan kreator. Ceritakan kebutuhan Anda, produknya dibuat mengikuti kebutuhan itu. Harga jelas, karya yang sudah terbit bisa dibuka dan dicoba.">
+<style>
+  :root{
+    --ink:#0a2540; --muted:#425466; --faint:#697386;
+    --accent:#635bff; --accent-dark:#4f46e5;
+    --line:#e6ebf1; --bg:#ffffff; --bg-soft:#f6f9fc;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.55;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- masthead gradasi ---------- */
+  .masthead{position:relative;overflow:hidden}
+  .masthead::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,#635bff 0%,#7a73ff 28%,#00c4b3 62%,#ffd166 100%);
+    transform:skewY(-6deg);transform-origin:0 0;
+    height:62%;
+    -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);
+            mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);
+    opacity:.92;
+  }
+  .masthead-inner{position:relative;padding-bottom:8px}
+
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;color:#fff}
+  .brand{font-weight:800;font-size:1.12rem;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+  .brand span{opacity:.75;font-weight:600}
+  .nav-links{display:flex;gap:22px;font-size:.95rem;font-weight:600;white-space:nowrap}
+  .nav-links a{color:#fff;opacity:.92}
+  .nav-links a:hover{opacity:1;text-decoration:none}
+  @media(max-width:640px){
+    nav{gap:10px}
+    .brand{font-size:.98rem}
+    .nav-links{gap:12px;font-size:.85rem}
+    .nav-links a:nth-child(2){display:none}
+    .masthead::before{height:44%}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:44px 0 30px}
+  @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:30px}}
+  .hero h1{
+    font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;
+  }
+  .hero p.lead{margin-top:18px;font-size:1.12rem;color:var(--muted);max-width:34em}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 22px;border-radius:999px;font-weight:700;font-size:1rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(99,91,255,.35)}
+  .btn-primary:hover{background:var(--accent-dark);text-decoration:none}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:0 2px 8px rgba(10,37,64,.08)}
+  .btn-ghost:hover{text-decoration:none;border-color:#cfd9e4}
+  .hero-note{margin-top:16px;font-size:.92rem;color:var(--faint)}
+
+  /* ---------- kubus rubik ---------- */
+  .cube-zone{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .cube-stage{
+    width:min(320px,78vw);aspect-ratio:1;perspective:1100px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cube{
+    --size:min(250px,62vw);
+    width:var(--size);height:var(--size);position:relative;
+    transform-style:preserve-3d;cursor:grab;touch-action:none;
+    will-change:transform;
+  }
+  .cube.dragging{cursor:grabbing}
+  .cube.snapping{transition:transform .55s cubic-bezier(.22,.9,.28,1)}
+  .face{
+    position:absolute;inset:0;border-radius:18px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    padding:20px;color:#fff;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);
+    backface-visibility:hidden;
+  }
+  .face::before{ /* garis petak 3x3 rubik */
+    content:"";position:absolute;inset:0;pointer-events:none;border-radius:18px;
+    background:
+      linear-gradient(to right,transparent calc(33.333% - 2px),rgba(10,20,40,.28) calc(33.333% - 2px),rgba(10,20,40,.28) calc(33.333% + 2px),transparent calc(33.333% + 2px)),
+      linear-gradient(to right,transparent calc(66.666% - 2px),rgba(10,20,40,.28) calc(66.666% - 2px),rgba(10,20,40,.28) calc(66.666% + 2px),transparent calc(66.666% + 2px)),
+      linear-gradient(to bottom,transparent calc(33.333% - 2px),rgba(10,20,40,.28) calc(33.333% - 2px),rgba(10,20,40,.28) calc(33.333% + 2px),transparent calc(33.333% + 2px)),
+      linear-gradient(to bottom,transparent calc(66.666% - 2px),rgba(10,20,40,.28) calc(66.666% - 2px),rgba(10,20,40,.28) calc(66.666% + 2px),transparent calc(66.666% + 2px));
+  }
+  .face .f-top{position:relative}
+  .face .f-kicker{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+  .face h3{font-size:1.55rem;letter-spacing:-.02em;line-height:1.12;margin-top:4px}
+  .face .f-desc{position:relative;font-size:.92rem;opacity:.95;max-width:24ch}
+  .face .f-bottom{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .face .f-handle{font-size:.82rem;font-weight:700;opacity:.92;word-break:break-all}
+  .face a.f-open{
+    flex:none;background:#fff;color:var(--ink);font-weight:800;font-size:.88rem;
+    padding:9px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(10,20,40,.25);
+  }
+  .face a.f-open:hover{text-decoration:none}
+  .face-vo{background:linear-gradient(150deg,#4f46e5,#635bff 55%,#8b7bff)}
+  .face-sidesa{background:linear-gradient(150deg,#067647,#12b76a 60%,#32d583)}
+  .face-kotaku{background:linear-gradient(150deg,#026aa2,#0ea5e9 60%,#38bdf8)}
+  .face-kasira{background:linear-gradient(150deg,#b54708,#f79009 60%,#fdb022)}
+  .face-afafa{background:linear-gradient(150deg,#b42318,#f04438 60%,#f97066)}
+  .face-lumi{background:linear-gradient(150deg,#6941c6,#9e77ed 60%,#b692f6)}
+  .cube-shadow{
+    width:62%;height:22px;border-radius:50%;margin-top:-6px;
+    background:radial-gradient(ellipse at center,rgba(10,37,64,.32),transparent 68%);
+  }
+  .cube-hint{font-size:.88rem;color:var(--faint);text-align:center}
+  .facing-label{font-weight:700;color:var(--ink)}
+  .facing-label span{color:var(--accent)}
+  .btn-open-big{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    width:min(350px,88vw);padding:15px 22px;border-radius:999px;
+    background:var(--ink);color:#fff;font-weight:800;font-size:1.02rem;
+    box-shadow:0 10px 24px rgba(10,37,64,.28);transition:background .2s,transform .15s;
+  }
+  .btn-open-big:hover{text-decoration:none;filter:brightness(1.12)}
+  .btn-open-big:active{transform:translateY(1px)}
+  .product-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:460px}
+  .product-btns button{
+    font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;
+    padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--muted);transition:all .15s;
+  }
+  .product-btns button:hover{border-color:#cfd9e4;color:var(--ink)}
+  .product-btns button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* ---------- baris bukti ---------- */
+  .proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+  .proof .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;padding-top:18px;padding-bottom:18px}
+  .proof span{font-weight:800;letter-spacing:-.01em;color:#8a97a8;font-size:.98rem}
+
+  /* ---------- bagian umum ---------- */
+  section{padding:64px 0}
+  section.soft{background:var(--bg-soft)}
+  .kicker{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  h2{font-size:clamp(1.6rem,3.6vw,2.3rem);letter-spacing:-.025em;line-height:1.15;margin-top:8px}
+  .section-lead{margin-top:12px;color:var(--muted);max-width:42em;font-size:1.05rem}
+
+  /* katalog harga */
+  .price-list{margin-top:34px;border-top:1px solid var(--line)}
+  .price-row{
+    display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:baseline;
+    padding:18px 4px;border-bottom:1px solid var(--line);
+  }
+  .price-row h3{font-size:1.08rem;letter-spacing:-.01em}
+  .price-row p{color:var(--muted);font-size:.95rem;grid-column:1}
+  .price-row .price{font-weight:800;font-size:1.08rem;white-space:nowrap;grid-row:1}
+  @media(max-width:560px){
+    .price-row{grid-template-columns:1fr}
+    .price-row .price{grid-row:auto;color:var(--accent)}
+  }
+  .price-note{margin-top:16px;color:var(--faint);font-size:.94rem}
+
+  /* karya */
+  .works{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+  @media(max-width:720px){.works{grid-template-columns:1fr}}
+  .work{padding:20px 4px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:14px}
+  .work .num{font-weight:800;color:#b7c2d0;font-size:1.05rem;padding-top:2px}
+  .work h3{font-size:1.1rem;letter-spacing:-.01em}
+  .work p{color:var(--muted);font-size:.96rem;margin-top:3px}
+  .work .links{margin-top:7px;font-size:.93rem;font-weight:700;display:flex;flex-wrap:wrap;gap:6px 18px}
+
+  /* cara pesan */
+  .steps{margin-top:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+        box-shadow:0 4px 14px rgba(10,37,64,.05)}
+  .step .s-num{
+    width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:14px;
+  }
+  .step h3{font-size:1.04rem;margin-bottom:5px}
+  .step p{color:var(--muted);font-size:.95rem}
+
+  /* formulir */
+  .order{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  @media(max-width:860px){.order{grid-template-columns:1fr}}
+  form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;
+       box-shadow:0 14px 34px rgba(10,37,64,.09)}
+  label{display:block;font-weight:700;font-size:.93rem;margin:16px 0 6px}
+  label:first-child{margin-top:0}
+  input,select,textarea{
+    width:100%;font:inherit;font-size:1rem;color:var(--ink);
+    padding:12px 14px;border:1px solid #cfd9e4;border-radius:10px;background:#fff;
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  textarea{min-height:110px;resize:vertical}
+  form .btn{width:100%;justify-content:center;margin-top:20px}
+  .contact-card{padding-top:6px}
+  .contact-card .mail{font-size:1.18rem;font-weight:800;word-break:break-all}
+  .copy-row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  .btn-small{padding:9px 16px;font-size:.92rem}
+  .contact-card ul{margin:20px 0 0 18px;color:var(--muted)}
+  .contact-card li{margin-top:6px}
+
+  footer{background:#0a2540;color:#c9d6e3;padding:44px 0 54px}
+  footer .brand{color:#fff}
+  footer p{margin-top:10px;font-size:.95rem;max-width:40em}
+  footer a{color:#fff;font-weight:700}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .cube.snapping{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner wrap">
+    <nav>
+      <div class="brand">Shelby <span>Solutions</span></div>
+      <div class="nav-links">
+        <a href="#karya">Karya</a>
+        <a href="#harga">Harga</a>
+        <a href="#cara-pesan">Cara pesan</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <h1>Produk digital yang dibuat mengikuti kebutuhan Anda</h1>
+        <p class="lead">
+          Shelby Solutions menyediakan jasa produk digital untuk usaha dan kreator.
+          Anda ceritakan kebutuhannya, produknya dibuat mengikuti kebutuhan itu —
+          bukan paket jadi yang memaksa Anda menyesuaikan diri.
+          Karya yang sudah terbit bisa Anda buka dan coba sendiri sebelum memesan.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#kontak">Hubungi lewat email</a>
+          <a class="btn btn-ghost" href="#karya">Lihat karya</a>
+        </div>
+        <p class="hero-note">Menerima proyek perdana dengan harga pembuka. Pembayaran transfer atau tunai.</p>
+      </div>
+
+      <div class="cube-zone">
+        <div class="cube-stage" id="cubeStage">
+          <div class="cube" id="cube" aria-label="Kubus produk Shelby Solutions, geser untuk memutar">
+            <!-- sisi depan -->
+            <div class="face face-vo" data-face="virtual-office">
+              <div class="f-top"><div class="f-kicker">Produk Telegram</div><h3>Virtual Office</h3></div>
+              <p class="f-desc">Kantor virtual dengan karyawan AI, dibuka dari Telegram.</p>
+              <div class="f-bottom"><span class="f-handle">@virtual_office_id_bot</span>
+                <a class="f-open" href="https://shelby318.github.io/virtual-office/" target="_blank" rel="noopener">Buka karya</a></div>
+            </div>
+            <!-- sisi kanan -->
+            <div class="face face-sidesa" data-face="sidesa">
+              <div class="f-top"><div class="f-kicker">Produk Telegram</div><h3>Sidesa</h3></div>
+              <p class="f-desc">Aplikasi layanan desa di Telegram. Data yang tampil contoh/simulasi.</p>
+              <div class="f-bottom"><span class="f-handle">@sidesa_rarayhideung_bot</span>
+                <a class="f-open" href="https://shelby318.github.io/sidesa/" target="_blank" rel="noopener">Buka karya</a></div>
+            </div>
+            <!-- sisi belakang -->
+            <div class="face face-kotaku" data-face="kotaku">
+              <div class="f-top"><div class="f-kicker">Produk Telegram</div><h3>KotaKU</h3></div>
+              <p class="f-desc">Kota 3D sebagai template promosi usaha, dibuka dari Telegram.</p>
+              <div class="f-bottom"><span class="f-handle">@kotaku_id_bot</span>
+                <a class="f-open" href="https://shelby318.github.io/kotaku/" target="_blank" rel="noopener">Buka karya</a></div>
+            </div>
+            <!-- sisi kiri -->
+            <div class="face face-kasira" data-face="kasira">
+              <div class="f-top"><div class="f-kicker">Produk Telegram</div><h3>Kasira</h3></div>
+              <p class="f-desc">Kasir dan invoice untuk UMKM, dibuka dari Telegram.</p>
+              <div class="f-bottom"><span class="f-handle">@kasira_id_bot</span>
+                <a class="f-open" href="https://shelby318.github.io/kasira/" target="_blank" rel="noopener">Buka karya</a></div>
+            </div>
+            <!-- sisi atas -->
+            <div class="face face-afafa" data-face="afafa">
+              <div class="f-top"><div class="f-kicker">Channel YouTube</div><h3>Afafa Video</h3></div>
+              <p class="f-desc">Cerita teknologi HP dalam video pendek, terbit rutin.</p>
+              <div class="f-bottom"><span class="f-handle">@afafaaivideo</span>
+                <a class="f-open" href="https://www.youtube.com/@afafaaivideo" target="_blank" rel="noopener">Buka channel</a></div>
+            </div>
+            <!-- sisi bawah -->
+            <div class="face face-lumi" data-face="lumi">
+              <div class="f-top"><div class="f-kicker">Open source</div><h3>LUMI</h3></div>
+              <p class="f-desc">Satu grup chat untuk membandingkan jawaban semua akun AI Anda.</p>
+              <div class="f-bottom"><span class="f-handle">github.com/shelby318/lumi</span>
+                <a class="f-open" href="https://github.com/shelby318/lumi" target="_blank" rel="noopener">Lihat di GitHub</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="cube-shadow" aria-hidden="true"></div>
+        <p class="cube-hint">Geser kubusnya untuk melihat produk lain.<br>
+          <span class="facing-label">Menghadap: <span id="facingName">Virtual Office</span></span></p>
+        <a class="btn-open-big" id="openBig" href="https://shelby318.github.io/virtual-office/" target="_blank" rel="noopener">Buka karya — Virtual Office</a>
+        <div class="product-btns" id="productBtns" role="group" aria-label="Putar kubus ke produk"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="proof" aria-label="Karya yang sudah terbit">
+  <div class="wrap">
+    <span>Virtual Office</span><span>Sidesa</span><span>KotaKU</span><span>Kasira</span>
+    <span>Afafa Video</span><span>LUMI</span><span>@martinshelby18</span>
+  </div>
+</div>
+
+<section id="harga">
+  <div class="wrap">
+    <div class="kicker">Harga</div>
+    <h2>Harga jelas sejak awal</h2>
+    <p class="section-lead">Rentang di bawah ini harga pembuka untuk proyek perdana.
+      Harga akhir disepakati lewat email sebelum pekerjaan dimulai, mengikuti kebutuhan Anda.</p>
+    <div class="price-list">
+      <div class="price-row"><h3>Video Shorts</h3><span class="price">Rp20.000–50.000</span>
+        <p>Satu video pendek siap terbit untuk usaha atau kreator.</p></div>
+      <div class="price-row"><h3>Paket 5 video</h3><span class="price">Rp90.000–200.000</span>
+        <p>Lima video pendek dalam satu paket pesanan.</p></div>
+      <div class="price-row"><h3>Aplikasi Android sederhana</h3><span class="price">Rp150.000–500.000</span>
+        <p>Aplikasi Android mengikuti kebutuhan usaha Anda.</p></div>
+      <div class="price-row"><h3>Halaman alat web</h3><span class="price">Rp100.000–300.000</span>
+        <p>Satu halaman web berisi alat yang bisa langsung dipakai.</p></div>
+      <div class="price-row"><h3>Produk digital</h3><span class="price">Rp10.000–50.000</span>
+        <p>Produk digital siap pakai sesuai pesanan.</p></div>
+      <div class="price-row"><h3>Konsultasi online</h3><span class="price">Rp25.000–50.000<span style="font-weight:600;color:var(--faint)">/sesi</span></span>
+        <p>Satu sesi konsultasi online soal kebutuhan digital Anda.</p></div>
+    </div>
+    <p class="price-note">Pembayaran lewat transfer atau tunai, disepakati sebelum pekerjaan dimulai.</p>
+  </div>
+</section>
+
+<section id="karya" class="soft">
+  <div class="wrap">
+    <div class="kicker">Karya</div>
+    <h2>Sudah terbit, bisa dibuka dan dicoba</h2>
+    <p class="section-lead">Bukan contoh gambar. Setiap karya di bawah ini hidup dan bisa Anda buka sekarang.</p>
+    <div class="works">
+      <div class="work"><div class="num">01</div><div>
+        <h3>Virtual Office</h3>
+        <p>Kantor virtual dengan karyawan AI di Telegram.</p>
+        <div class="links"><a href="https://shelby318.github.io/virtual-office/" target="_blank" rel="noopener">Buka karya</a>
+        <a href="https://t.me/virtual_office_id_bot" target="_blank" rel="noopener">@virtual_office_id_bot</a></div>
+      </div></div>
+      <div class="work"><div class="num">02</div><div>
+        <h3>Sidesa</h3>
+        <p>Aplikasi layanan desa di Telegram. Data warga dan nama desa yang tampil adalah contoh/simulasi.</p>
+        <div class="links"><a href="https://shelby318.github.io/sidesa/" target="_blank" rel="noopener">Buka karya</a>
+        <a href="https://t.me/sidesa_rarayhideung_bot" target="_blank" rel="noopener">@sidesa_rarayhideung_bot</a></div>
+      </div></div>
+      <div class="work"><div class="num">03</div><div>
+        <h3>KotaKU</h3>
+        <p>Kota 3D sebagai template promosi usaha di Telegram.</p>
+        <div class="links"><a href="https://shelby318.github.io/kotaku/" target="_blank" rel="noopener">Buka karya</a>
+        <a href="https://t.me/kotaku_id_bot" target="_blank" rel="noopener">@kotaku_id_bot</a></div>
+      </div></div>
+      <div class="work"><div class="num">04</div><div>
+        <h3>Kasira</h3>
+        <p>Kasir dan invoice untuk UMKM di Telegram.</p>
+        <div class="links"><a href="https://shelby318.github.io/kasira/" target="_blank" rel="noopener">Buka karya</a>
+        <a href="https://t.me/kasira_id_bot" target="_blank" rel="noopener">@kasira_id_bot</a></div>
+      </div></div>
+      <div class="work"><div class="num">05</div><div>
+        <h3>Afafa Video</h3>
+        <p>Channel YouTube cerita teknologi HP, video pendek terbit rutin.</p>
+        <div class="links"><a href="https://www.youtube.com/@afafaaivideo" target="_blank" rel="noopener">Buka channel</a></div>
+      </div></div>
+      <div class="work"><div class="num">06</div><div>
+        <h3>LUMI</h3>
+        <p>Satu grup chat untuk membandingkan jawaban semua akun AI Anda. Terbuka sebagai open source.</p>
+        <div class="links"><a href="https://github.com/shelby318/lumi" target="_blank" rel="noopener">Lihat di GitHub</a></div>
+      </div></div>
+      <div class="work"><div class="num">07</div><div>
+        <h3>TikTok @martinshelby18</h3>
+        <p>Video pendek teknologi HP dan karya digital lainnya.</p>
+        <div class="links"><a href="https://www.tiktok.com/@martinshelby18" target="_blank" rel="noopener">Buka TikTok</a></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="cara-pesan">
+  <div class="wrap">
+    <div class="kicker">Cara pesan</div>
+    <h2>Empat langkah, lewat email</h2>
+    <div class="steps">
+      <div class="step"><div class="s-num">1</div><h3>Ceritakan kebutuhan</h3>
+        <p>Kirim email berisi kebutuhan Anda. Belum tahu bentuk produknya tidak apa-apa, ceritakan masalahnya saja.</p></div>
+      <div class="step"><div class="s-num">2</div><h3>Sepakati harga</h3>
+        <p>Anda menerima penawaran harga dan waktu pengerjaan. Pekerjaan dimulai setelah Anda setuju.</p></div>
+      <div class="step"><div class="s-num">3</div><h3>Produk dibuat</h3>
+        <p>Produk dibuat mengikuti kebutuhan yang disepakati. Anda bisa bertanya perkembangannya lewat email.</p></div>
+      <div class="step"><div class="s-num">4</div><h3>Terima dan bayar</h3>
+        <p>Produk dikirim ke Anda. Pembayaran lewat transfer atau tunai sesuai kesepakatan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontak" class="soft">
+  <div class="wrap">
+    <div class="kicker">Kontak</div>
+    <h2>Mulai dari satu email</h2>
+    <div class="order" style="margin-top:30px">
+      <form id="orderForm">
+        <label for="fName">Nama Anda</label>
+        <input id="fName" name="name" type="text" autocomplete="name" placeholder="Nama">
+        <label for="fService">Yang Anda butuhkan</label>
+        <select id="fService" name="service">
+          <option>Video Shorts — Rp20.000–50.000</option>
+          <option>Paket 5 video — Rp90.000–200.000</option>
+          <option>Aplikasi Android sederhana — Rp150.000–500.000</option>
+          <option>Halaman alat web — Rp100.000–300.000</option>
+          <option>Produk digital — Rp10.000–50.000</option>
+          <option>Konsultasi online — Rp25.000–50.000/sesi</option>
+          <option>Lainnya, saya ceritakan di bawah</option>
+        </select>
+        <label for="fNeed">Kebutuhan Anda</label>
+        <textarea id="fNeed" name="need" placeholder="Ceritakan kebutuhan atau masalah yang ingin diselesaikan"></textarea>
+        <button class="btn btn-primary" type="submit">Kirim lewat email</button>
+      </form>
+      <div class="contact-card">
+        <p style="color:var(--muted)">Formulir di samping menyusun email untuk Anda.
+          Atau tulis langsung ke:</p>
+        <p class="mail" style="margin-top:10px"><a href="mailto:mrtnchlls@gmail.com">mrtnchlls@gmail.com</a></p>
+        <div class="copy-row">
+          <button class="btn btn-ghost btn-small" id="copyMail" type="button">Salin alamat email</button>
+          <span id="copyMsg" style="color:var(--faint);font-size:.92rem" aria-live="polite"></span>
+        </div>
+        <ul>
+          <li>Harga disepakati sebelum pekerjaan dimulai.</li>
+          <li>Pembayaran transfer atau tunai.</li>
+          <li>Menerima proyek perdana dengan harga pembuka.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">Shelby <span>Solutions</span></div>
+    <p>Produk digital yang dibuat mengikuti kebutuhan Anda.
+      Hubungi <a href="mailto:mrtnchlls@gmail.com">mrtnchlls@gmail.com</a> untuk mulai memesan.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var PRODUCTS = [
+    {id:"virtual-office", name:"Virtual Office", openLabel:"Buka karya — Virtual Office",
+     url:"https://shelby318.github.io/virtual-office/", rx:0,   ry:0},
+    {id:"sidesa",         name:"Sidesa",         openLabel:"Buka karya — Sidesa",
+     url:"https://shelby318.github.io/sidesa/",        rx:0,   ry:-90},
+    {id:"kotaku",         name:"KotaKU",         openLabel:"Buka karya — KotaKU",
+     url:"https://shelby318.github.io/kotaku/",        rx:0,   ry:180},
+    {id:"kasira",         name:"Kasira",         openLabel:"Buka karya — Kasira",
+     url:"https://shelby318.github.io/kasira/",        rx:0,   ry:90},
+    {id:"afafa",          name:"Afafa Video",    openLabel:"Buka channel — Afafa Video",
+     url:"https://www.youtube.com/@afafaaivideo",       rx:-90, ry:0},
+    {id:"lumi",           name:"LUMI",           openLabel:"Lihat di GitHub — LUMI",
+     url:"https://github.com/shelby318/lumi",          rx:90,  ry:0}
+  ];
+
+  var cube = document.getElementById("cube");
+  var facingName = document.getElementById("facingName");
+  var openBig = document.getElementById("openBig");
+  var btnsWrap = document.getElementById("productBtns");
+
+  /* posisi sisi kubus mengikuti ukuran kubus */
+  function layoutFaces(){
+    var half = cube.clientWidth / 2;
+    var t = {
+      "virtual-office":"rotateY(0deg) translateZ(" + half + "px)",
+      "sidesa":"rotateY(90deg) translateZ(" + half + "px)",
+      "kotaku":"rotateY(180deg) translateZ(" + half + "px)",
+      "kasira":"rotateY(-90deg) translateZ(" + half + "px)",
+      "afafa":"rotateX(90deg) translateZ(" + half + "px)",
+      "lumi":"rotateX(-90deg) translateZ(" + half + "px)"
+    };
+    var faces = cube.querySelectorAll(".face");
+    for (var i = 0; i < faces.length; i++){
+      faces[i].style.transform = t[faces[i].getAttribute("data-face")];
+    }
+  }
+
+  /* --- putaran kubus model trackball: kubus diputar seperti dipegang tangan --- */
+  function qAxis(ax, ay, az, deg){
+    var half = deg * Math.PI / 360, s = Math.sin(half);
+    return [Math.cos(half), ax * s, ay * s, az * s];
+  }
+  function qMul(a, b){
+    return [
+      a[0]*b[0] - a[1]*b[1] - a[2]*b[2] - a[3]*b[3],
+      a[0]*b[1] + a[1]*b[0] + a[2]*b[3] - a[3]*b[2],
+      a[0]*b[2] - a[1]*b[3] + a[2]*b[0] + a[3]*b[1],
+      a[0]*b[3] + a[1]*b[2] - a[2]*b[1] + a[3]*b[0]
+    ];
+  }
+  function qMatrix(q){
+    var w=q[0],x=q[1],y=q[2],z=q[3];
+    return "matrix3d(" + [
+      1-2*(y*y+z*z), 2*(x*y+z*w),   2*(x*z-y*w),   0,
+      2*(x*y-z*w),   1-2*(x*x+z*z), 2*(y*z+x*w),   0,
+      2*(x*z+y*w),   2*(y*z-x*w),   1-2*(x*x+y*y), 0,
+      0,0,0,1
+    ].join(",") + ")";
+  }
+  /* arah normal tiap sisi dalam ruang kubus */
+  var NORMALS = {
+    "virtual-office":[0,0,1], "sidesa":[1,0,0], "kotaku":[0,0,-1],
+    "kasira":[-1,0,0], "afafa":[0,-1,0], "lumi":[0,1,0]
+  };
+  /* orientasi sasaran: sisi produk menghadap penonton, tegak */
+  var TARGETS = {
+    "virtual-office": qAxis(0,1,0,0),
+    "sidesa":         qAxis(0,1,0,-90),
+    "kotaku":         qAxis(0,1,0,180),
+    "kasira":         qAxis(0,1,0,90),
+    "afafa":          qAxis(1,0,0,-90),
+    "lumi":           qAxis(1,0,0,90)
+  };
+
+  var quat = TARGETS["virtual-office"].slice();
+  var current = PRODUCTS[0];
+  var animId = null;
+
+  function apply(){
+    cube.style.transform = qMatrix(quat);
+  }
+
+  function setCurrent(p){
+    current = p;
+    facingName.textContent = p.name;
+    openBig.textContent = p.openLabel;
+    openBig.href = p.url;
+    var btns = btnsWrap.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].classList.toggle("active", btns[i].getAttribute("data-id") === p.id);
+    }
+    var faces = cube.querySelectorAll(".face");
+    for (var j = 0; j < faces.length; j++){
+      var link = faces[j].querySelector("a.f-open");
+      if (link) link.style.pointerEvents =
+        faces[j].getAttribute("data-face") === p.id ? "auto" : "none";
+    }
+  }
+
+  function animateTo(target, ms){
+    if (animId) cancelAnimationFrame(animId);
+    var from = quat.slice();
+    var dot = from[0]*target[0] + from[1]*target[1] + from[2]*target[2] + from[3]*target[3];
+    var to = target.slice();
+    if (dot < 0){ to = to.map(function(v){ return -v; }); dot = -dot; }
+    var theta = Math.acos(Math.min(1, dot));
+    var start = null;
+    function frame(ts){
+      if (!start) start = ts;
+      var t = Math.min(1, (ts - start) / ms);
+      var e = 1 - Math.pow(1 - t, 3);
+      if (theta < 0.0001){
+        quat = to.slice();
+      } else {
+        var a = Math.sin((1 - e) * theta) / Math.sin(theta);
+        var b = Math.sin(e * theta) / Math.sin(theta);
+        quat = from.map(function(v, i){ return a * v + b * to[i]; });
+      }
+      apply();
+      if (t < 1) animId = requestAnimationFrame(frame);
+      else animId = null;
+    }
+    animId = requestAnimationFrame(frame);
+  }
+
+  function goTo(p){
+    animateTo(TARGETS[p.id], 560);
+    setCurrent(p);
+  }
+
+  /* produk yang sisinya paling menghadap penonton sekarang */
+  function facingProduct(){
+    var best = PRODUCTS[0], bestZ = -Infinity;
+    PRODUCTS.forEach(function(p){
+      var n = NORMALS[p.id];
+      /* komponen z dari normal setelah diputar quat */
+      var w=quat[0],x=quat[1],y=quat[2],z=quat[3];
+      var rz = (2*(x*z-y*w))*n[0] + (2*(y*z+x*w))*n[1] + (1-2*(x*x+y*y))*n[2];
+      if (rz > bestZ){ bestZ = rz; best = p; }
+    });
+    return best;
+  }
+
+  /* tombol nama produk */
+  PRODUCTS.forEach(function(p){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = p.name;
+    b.setAttribute("data-id", p.id);
+    b.addEventListener("click", function(){ goTo(p); });
+    btnsWrap.appendChild(b);
+  });
+
+  /* geser untuk memutar; ketukan singkat tetap membuka tautan sisi */
+  var dragging = false, moved = false, lastX = 0, lastY = 0, downX = 0, downY = 0;
+
+  cube.addEventListener("pointerdown", function(e){
+    dragging = true; moved = false;
+    lastX = downX = e.clientX; lastY = downY = e.clientY;
+    if (animId){ cancelAnimationFrame(animId); animId = null; }
+    cube.classList.add("dragging");
+    try { cube.setPointerCapture(e.pointerId); } catch(err){}
+  });
+
+  cube.addEventListener("pointermove", function(e){
+    if (!dragging) return;
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 8) moved = true;
+    if (moved){
+      var delta = qMul(qAxis(0,1,0,dx * 0.45), qAxis(1,0,0,-dy * 0.45));
+      quat = qMul(delta, quat);
+      var len = Math.sqrt(quat[0]*quat[0]+quat[1]*quat[1]+quat[2]*quat[2]+quat[3]*quat[3]);
+      quat = quat.map(function(v){ return v / len; });
+      apply();
+    }
+  });
+
+  function endDrag(){
+    if (!dragging) return;
+    dragging = false;
+    cube.classList.remove("dragging");
+    if (!moved) return; /* ketukan: biarkan klik tautan berjalan */
+    goTo(facingProduct()); /* berhenti rapi menghadap sisi terdekat */
+  }
+  cube.addEventListener("pointerup", endDrag);
+  cube.addEventListener("pointercancel", endDrag);
+
+  /* geseran tidak boleh ikut membuka tautan */
+  cube.addEventListener("click", function(e){
+    if (moved){ e.preventDefault(); e.stopPropagation(); moved = false; }
+  }, true);
+
+  window.addEventListener("resize", layoutFaces);
+  layoutFaces();
+  apply();
+  setCurrent(PRODUCTS[0]);
+
+  /* formulir penyusun email */
+  document.getElementById("orderForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var service = document.getElementById("fService").value;
+    var need = document.getElementById("fNeed").value.trim();
+    var body = "Halo Shelby Solutions,\n\n" +
+      (name ? "Nama saya " + name + ".\n" : "") +
+      "Saya membutuhkan: " + service + "\n\n" +
+      (need ? "Kebutuhan saya:\n" + need + "\n" : "") +
+      "\nTerima kasih.";
+    window.location.href = "mailto:mrtnchlls@gmail.com" +
+      "?subject=" + encodeURIComponent("Pesanan Shelby Solutions") +
+      "&body=" + encodeURIComponent(body);
+  });
+
+  /* salin alamat email */
+  var copyMsg = document.getElementById("copyMsg");
+  document.getElementById("copyMail").addEventListener("click", function(){
+    var mail = "mrtnchlls@gmail.com";
+    function done(){ copyMsg.textContent = "Tersalin."; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(mail).then(done, function(){ copyMsg.textContent = mail; });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = mail; document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(err){ copyMsg.textContent = mail; }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
