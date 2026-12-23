@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shelby318.github.io/shelby-solutions/sitemap.xml
