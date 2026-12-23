@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shelby Solutions — Produk Digital yang Dibuat Mengikuti Kebutuhan Anda</title>
-<meta name="description" content="Shelby Solutions menyediakan jasa produk digital untuk usaha dan kreator. Ceritakan kebutuhan Anda, produknya dibuat mengikuti kebutuhan itu. Harga jelas, karya yang sudah terbit bisa dibuka dan dicoba.">
+<meta name="description" content="Shelby Solutions menyediakan jasa produk digital untuk usaha dan kreator. Ceritakan kebutuhan Anda, produknya dibuat mengikuti kebutuhan itu. Harga jelas sejak awal, karya yang sudah terbit bisa dibuka untuk dilihat.">
 <style>
   :root{
-    --ink:#0a2540; --muted:#425466; --faint:#697386;
+    --ink:#0a2540; --muted:#425466; --faint:#55657a;
     --accent:#635bff; --accent-dark:#4f46e5;
     --line:#e6ebf1; --bg:#ffffff; --bg-soft:#f6f9fc;
     --radius:14px;
@@ -73,11 +73,11 @@
   /* ---------- kubus rubik ---------- */
   .cube-zone{display:flex;flex-direction:column;align-items:center;gap:14px}
   .cube-stage{
-    width:min(320px,78vw);aspect-ratio:1;perspective:1100px;
+    width:min(380px,86vw);aspect-ratio:1;perspective:1100px;
     display:flex;align-items:center;justify-content:center;
   }
   .cube{
-    --size:min(250px,62vw);
+    --size:min(290px,68vw);
     width:var(--size);height:var(--size);position:relative;
     transform-style:preserve-3d;cursor:grab;touch-action:none;
     will-change:transform;
@@ -94,17 +94,17 @@
   .face::before{ /* garis petak 3x3 rubik */
     content:"";position:absolute;inset:0;pointer-events:none;border-radius:18px;
     background:
-      linear-gradient(to right,transparent calc(33.333% - 2px),rgba(10,20,40,.28) calc(33.333% - 2px),rgba(10,20,40,.28) calc(33.333% + 2px),transparent calc(33.333% + 2px)),
-      linear-gradient(to right,transparent calc(66.666% - 2px),rgba(10,20,40,.28) calc(66.666% - 2px),rgba(10,20,40,.28) calc(66.666% + 2px),transparent calc(66.666% + 2px)),
-      linear-gradient(to bottom,transparent calc(33.333% - 2px),rgba(10,20,40,.28) calc(33.333% - 2px),rgba(10,20,40,.28) calc(33.333% + 2px),transparent calc(33.333% + 2px)),
-      linear-gradient(to bottom,transparent calc(66.666% - 2px),rgba(10,20,40,.28) calc(66.666% - 2px),rgba(10,20,40,.28) calc(66.666% + 2px),transparent calc(66.666% + 2px));
+      linear-gradient(to right,transparent calc(33.333% - 2px),rgba(10,20,40,.16) calc(33.333% - 2px),rgba(10,20,40,.16) calc(33.333% + 2px),transparent calc(33.333% + 2px)),
+      linear-gradient(to right,transparent calc(66.666% - 2px),rgba(10,20,40,.16) calc(66.666% - 2px),rgba(10,20,40,.16) calc(66.666% + 2px),transparent calc(66.666% + 2px)),
+      linear-gradient(to bottom,transparent calc(33.333% - 2px),rgba(10,20,40,.16) calc(33.333% - 2px),rgba(10,20,40,.16) calc(33.333% + 2px),transparent calc(33.333% + 2px)),
+      linear-gradient(to bottom,transparent calc(66.666% - 2px),rgba(10,20,40,.16) calc(66.666% - 2px),rgba(10,20,40,.16) calc(66.666% + 2px),transparent calc(66.666% + 2px));
   }
   .face .f-top{position:relative}
   .face .f-kicker{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
   .face h3{font-size:1.55rem;letter-spacing:-.02em;line-height:1.12;margin-top:4px}
   .face .f-desc{position:relative;font-size:.92rem;opacity:.95;max-width:24ch}
-  .face .f-bottom{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .face .f-handle{font-size:.82rem;font-weight:700;opacity:.92;word-break:break-all}
+  .face .f-bottom{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  .face .f-handle{font-size:.8rem;font-weight:700;opacity:.95;overflow-wrap:anywhere;line-height:1.3}
   .face a.f-open{
     flex:none;background:#fff;color:var(--ink);font-weight:800;font-size:.88rem;
     padding:9px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(10,20,40,.25);
@@ -133,8 +133,8 @@
   .btn-open-big:active{transform:translateY(1px)}
   .product-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:460px}
   .product-btns button{
-    font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;
-    padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+    font:inherit;font-size:.92rem;font-weight:700;cursor:pointer;min-height:44px;
+    padding:11px 17px;border-radius:999px;border:1px solid var(--line);
     background:#fff;color:var(--muted);transition:all .15s;
   }
   .product-btns button:hover{border-color:#cfd9e4;color:var(--ink)}
@@ -143,7 +143,7 @@
   /* ---------- baris bukti ---------- */
   .proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
   .proof .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;padding-top:18px;padding-bottom:18px}
-  .proof span{font-weight:800;letter-spacing:-.01em;color:#8a97a8;font-size:.98rem}
+  .proof span{font-weight:800;letter-spacing:-.01em;color:#5b6b7f;font-size:.98rem}
 
   /* ---------- bagian umum ---------- */
   section{padding:64px 0}
@@ -153,29 +153,29 @@
   .section-lead{margin-top:12px;color:var(--muted);max-width:42em;font-size:1.05rem}
 
   /* katalog harga */
-  .price-list{margin-top:34px;border-top:1px solid var(--line)}
+  .price-list{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:720px){.price-list{grid-template-columns:1fr}}
   .price-row{
-    display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:baseline;
-    padding:18px 4px;border-bottom:1px solid var(--line);
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:0 4px 14px rgba(10,37,64,.05);
   }
-  .price-row h3{font-size:1.08rem;letter-spacing:-.01em}
-  .price-row p{color:var(--muted);font-size:.95rem;grid-column:1}
-  .price-row .price{font-weight:800;font-size:1.08rem;white-space:nowrap;grid-row:1}
-  @media(max-width:560px){
-    .price-row{grid-template-columns:1fr}
-    .price-row .price{grid-row:auto;color:var(--accent)}
-  }
+  .price-row h3{font-size:1.1rem;letter-spacing:-.01em}
+  .price-row .price{display:block;font-weight:800;font-size:1.25rem;color:var(--accent);margin:6px 0 10px}
+  .price-row p{color:var(--muted);font-size:.95rem}
+  .price-row ul{margin:10px 0 0 18px;color:var(--muted);font-size:.93rem}
+  .price-row li{margin-top:4px}
   .price-note{margin-top:16px;color:var(--faint);font-size:.94rem}
 
   /* karya */
-  .works{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+  .works{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
   @media(max-width:720px){.works{grid-template-columns:1fr}}
-  .work{padding:20px 4px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:14px}
-  .work .num{font-weight:800;color:#b7c2d0;font-size:1.05rem;padding-top:2px}
+  .work{padding:22px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+        box-shadow:0 4px 14px rgba(10,37,64,.05);display:grid;grid-template-columns:36px 1fr;gap:12px}
+  .work .num{font-weight:800;color:#7d8fa3;font-size:1.05rem;padding-top:2px}
   .work h3{font-size:1.1rem;letter-spacing:-.01em}
   .work p{color:var(--muted);font-size:.96rem;margin-top:3px}
   .work .links{margin-top:7px;font-size:.93rem;font-weight:700;display:flex;flex-wrap:wrap;gap:6px 18px}
-  .demo{margin-top:14px;max-width:300px}
+  .demo{margin-top:14px;max-width:340px}
   .demo video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#0a2540;border-radius:14px;border:1px solid var(--line)}
   .demo figcaption{margin-top:7px;color:var(--faint);font-size:.88rem}
 
@@ -213,6 +213,11 @@
   .contact-card ul{margin:20px 0 0 18px;color:var(--muted)}
   .contact-card li{margin-top:6px}
 
+  .faq{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:720px){.faq{grid-template-columns:1fr}}
+  .faq div{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .faq h3{font-size:1rem;margin-bottom:5px}
+  .faq p{color:var(--muted);font-size:.95rem}
   footer{background:#0a2540;color:#c9d6e3;padding:44px 0 54px}
   footer .brand{color:#fff}
   footer p{margin-top:10px;font-size:.95rem;max-width:40em}
@@ -244,13 +249,13 @@
           Shelby Solutions menyediakan jasa produk digital untuk usaha dan kreator.
           Anda ceritakan kebutuhannya, produknya dibuat mengikuti kebutuhan itu —
           bukan paket jadi yang memaksa Anda menyesuaikan diri.
-          Karya yang sudah terbit bisa Anda buka dan coba sendiri sebelum memesan.
+          Karya yang sudah terbit bisa Anda buka dan lihat sendiri sebelum memesan.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#kontak">Hubungi lewat email</a>
           <a class="btn btn-ghost" href="#karya">Lihat karya</a>
         </div>
-        <p class="hero-note">Menerima proyek perdana dengan harga pembuka. Pembayaran transfer atau tunai.</p>
+        <p class="hero-note">Menerima proyek perdana dengan harga pembuka. Uang muka 50% sebelum mulai, pelunasan setelah hasil diterima. Transfer atau tunai.</p>
       </div>
 
       <div class="cube-zone">
@@ -260,42 +265,42 @@
             <div class="face face-vo" data-face="virtual-office">
               <div class="f-top"><div class="f-kicker">Produk Telegram</div><h3>Virtual Office</h3></div>
               <p class="f-desc">Kantor virtual dengan karyawan AI, dibuka dari Telegram.</p>
-              <div class="f-bottom"><span class="f-handle">@virtual_office_id_bot</span>
-                <a class="f-open" href="https://shelby318.github.io/virtual-office/" target="_blank" rel="noopener">Buka karya</a></div>
+              <div class="f-bottom"><span class="f-handle">Bot Telegram:<br>@virtual_office_id_bot</span>
+                <a class="f-open" href="https://shelby318.github.io/virtual-office/" target="_blank" rel="noopener">Buka versi web</a></div>
             </div>
             <!-- sisi kanan -->
             <div class="face face-sidesa" data-face="sidesa">
               <div class="f-top"><div class="f-kicker">Produk Telegram</div><h3>Sidesa</h3></div>
               <p class="f-desc">Aplikasi layanan desa di Telegram. Data yang tampil contoh/simulasi.</p>
-              <div class="f-bottom"><span class="f-handle">@sidesa_rarayhideung_bot</span>
-                <a class="f-open" href="https://shelby318.github.io/sidesa/" target="_blank" rel="noopener">Buka karya</a></div>
+              <div class="f-bottom"><span class="f-handle">Bot Telegram:<br>@sidesa_id_bot</span>
+                <a class="f-open" href="https://shelby318.github.io/sidesa/" target="_blank" rel="noopener">Buka versi web</a></div>
             </div>
             <!-- sisi belakang -->
             <div class="face face-kotaku" data-face="kotaku">
               <div class="f-top"><div class="f-kicker">Produk Telegram</div><h3>KotaKU</h3></div>
               <p class="f-desc">Kota 3D sebagai template promosi usaha, dibuka dari Telegram.</p>
-              <div class="f-bottom"><span class="f-handle">@kotaku_id_bot</span>
-                <a class="f-open" href="https://shelby318.github.io/kotaku/" target="_blank" rel="noopener">Buka karya</a></div>
+              <div class="f-bottom"><span class="f-handle">Bot Telegram:<br>@kotaku_id_bot</span>
+                <a class="f-open" href="https://shelby318.github.io/kotaku/" target="_blank" rel="noopener">Buka versi web</a></div>
             </div>
             <!-- sisi kiri -->
             <div class="face face-kasira" data-face="kasira">
               <div class="f-top"><div class="f-kicker">Produk Telegram</div><h3>Kasira</h3></div>
               <p class="f-desc">Kasir dan invoice untuk UMKM, dibuka dari Telegram.</p>
-              <div class="f-bottom"><span class="f-handle">@kasira_id_bot</span>
-                <a class="f-open" href="https://shelby318.github.io/kasira/" target="_blank" rel="noopener">Buka karya</a></div>
+              <div class="f-bottom"><span class="f-handle">Bot Telegram:<br>@kasira_id_bot</span>
+                <a class="f-open" href="https://shelby318.github.io/kasira/" target="_blank" rel="noopener">Buka versi web</a></div>
             </div>
             <!-- sisi atas -->
             <div class="face face-afafa" data-face="afafa">
               <div class="f-top"><div class="f-kicker">Channel YouTube</div><h3>Afafa Video</h3></div>
               <p class="f-desc">Cerita teknologi HP dalam video pendek, terbit rutin.</p>
-              <div class="f-bottom"><span class="f-handle">@afafaaivideo</span>
+              <div class="f-bottom"><span class="f-handle">YouTube:<br>@afafaaivideo</span>
                 <a class="f-open" href="https://www.youtube.com/@afafaaivideo" target="_blank" rel="noopener">Buka channel</a></div>
             </div>
             <!-- sisi bawah -->
             <div class="face face-lumi" data-face="lumi">
               <div class="f-top"><div class="f-kicker">Open source</div><h3>LUMI</h3></div>
-              <p class="f-desc">Satu grup chat untuk membandingkan jawaban semua akun AI Anda.</p>
-              <div class="f-bottom"><span class="f-handle">github.com/shelby318/lumi</span>
+              <p class="f-desc">Grup chat untuk membandingkan jawaban beberapa akun AI Anda sekaligus.</p>
+              <div class="f-bottom"><span class="f-handle">GitHub:<br>shelby318/lumi</span>
                 <a class="f-open" href="https://github.com/shelby318/lumi" target="_blank" rel="noopener">Lihat di GitHub</a></div>
             </div>
           </div>
@@ -303,7 +308,6 @@
         <div class="cube-shadow" aria-hidden="true"></div>
         <p class="cube-hint">Geser kubusnya untuk melihat produk lain.<br>
           <span class="facing-label">Menghadap: <span id="facingName">Virtual Office</span></span></p>
-        <a class="btn-open-big" id="openBig" href="https://shelby318.github.io/virtual-office/" target="_blank" rel="noopener">Buka karya — Virtual Office</a>
         <div class="product-btns" id="productBtns" role="group" aria-label="Putar kubus ke produk"></div>
       </div>
     </div>
@@ -325,54 +329,73 @@
       Harga akhir disepakati lewat email sebelum pekerjaan dimulai, mengikuti kebutuhan Anda.</p>
     <div class="price-list">
       <div class="price-row"><h3>Video Shorts</h3><span class="price">Rp10.000–25.000</span>
-        <p>Satu video pendek siap terbit untuk usaha atau kreator.</p></div>
+        <p>Satu video pendek vertikal siap terbit untuk usaha atau kreator.</p>
+        <ul><li>Durasi sampai 60 detik, termasuk naskah singkat dan teks di layar.</li>
+        <li>Suara narasi atau musik latar, disepakati sebelum dibuat.</li>
+        <li>Satu kali revisi ringan; berkas akhir MP4 dikirim lewat email/tautan unduh.</li>
+        <li>Harga bawah: bahan dari Anda, konsep sederhana. Harga atas: konsep, naskah, dan visual dibuatkan.</li></ul></div>
       <div class="price-row"><h3>Paket 5 video</h3><span class="price">Rp45.000–100.000</span>
-        <p>Lima video pendek dalam satu paket pesanan.</p></div>
+        <p>Lima video pendek dalam satu tema yang sama, misalnya satu produk atau satu seri konten.</p>
+        <ul><li>Ketentuan tiap video sama seperti Video Shorts di atas.</li>
+        <li>Satu kali revisi ringan per video; berkas akhir MP4.</li>
+        <li>Harga ditentukan kerumitan tema dan seberapa banyak bahan dari Anda.</li></ul></div>
       <div class="price-row"><h3>Aplikasi Android sederhana</h3><span class="price">Rp75.000–250.000</span>
-        <p>Aplikasi Android mengikuti kebutuhan usaha Anda.</p></div>
+        <p>Aplikasi Android sederhana mengikuti kebutuhan usaha Anda, berkas akhir berupa APK.</p>
+        <ul><li>Termasuk: tampilan dan fungsi inti yang disepakati, data tersimpan di HP pengguna.</li>
+        <li>Tidak termasuk: login banyak pengguna, server/database online, pembayaran online, unggah ke Play Store, dan perawatan berkala. Itu dibicarakan terpisah bila dibutuhkan.</li>
+        <li>Harga ditentukan jumlah layar dan kerumitan fungsi.</li></ul></div>
       <div class="price-row"><h3>Halaman alat web</h3><span class="price">Rp50.000–150.000</span>
-        <p>Satu halaman web berisi alat yang bisa langsung dipakai.</p></div>
+        <p>Satu halaman web berisi alat yang bisa langsung dipakai, misalnya kalkulator, formulir, atau pencatat.</p>
+        <ul><li>Bisa dibuka dari HP dan komputer; data tersimpan di perangkat pengguna.</li>
+        <li>Hosting gratis bisa dibantu pasang; domain berbayar dan server khusus tidak termasuk harga.</li>
+        <li>Harga ditentukan kerumitan alat dan tampilannya.</li></ul></div>
       <div class="price-row"><h3>Produk digital</h3><span class="price">Rp5.000–25.000</span>
-        <p>Produk digital siap pakai sesuai pesanan.</p></div>
+        <p>Produk digital yang dibuat mengikuti pesanan Anda, misalnya berkas siap pakai, templat, atau materi digital sederhana.</p>
+        <ul><li>Bentuk dan isi disepakati dulu lewat email sebelum dibuat.</li>
+        <li>Berkas akhir dikirim lewat email/tautan unduh dan menjadi milik Anda untuk dipakai.</li>
+        <li>Harga ditentukan isi dan kerumitan produknya.</li></ul></div>
       <div class="price-row"><h3>Konsultasi online</h3><span class="price">Rp12.500–25.000<span style="font-weight:600;color:var(--faint)">/sesi</span></span>
-        <p>Satu sesi konsultasi online soal kebutuhan digital Anda.</p></div>
+        <p>Satu sesi konsultasi online soal kebutuhan digital Anda.</p>
+        <ul><li>Durasi sampai 45 menit lewat chat/panggilan yang disepakati.</li>
+        <li>Hasil sesi: saran langkah konkret dan perkiraan kebutuhan/biaya, dirangkum lewat email.</li>
+        <li>Harga ditentukan kedalaman bahasan.</li></ul></div>
     </div>
-    <p class="price-note">Pembayaran lewat transfer atau tunai, disepakati sebelum pekerjaan dimulai.</p>
+    <p class="price-note">Rentang di atas adalah patokan. Harga akhir selalu disepakati lewat email sebelum pekerjaan dimulai dan tidak berubah di tengah jalan kecuali Anda meminta tambahan. Pembayaran: uang muka 50% sebelum mulai, pelunasan 50% setelah hasil diterima, lewat transfer atau tunai. Untuk pesanan di bawah Rp25.000, pembayaran penuh di awal.</p>
   </div>
 </section>
 
 <section id="karya" class="soft">
   <div class="wrap">
     <div class="kicker">Karya</div>
-    <h2>Sudah terbit, bisa dibuka dan dicoba</h2>
-    <p class="section-lead">Bukan contoh gambar. Setiap karya di bawah ini hidup, bisa Anda buka sekarang, dan dilengkapi video demo tanpa suara.</p>
+    <h2>Karya yang sudah terbit</h2>
+    <p class="section-lead">Setiap karya di bawah ini sudah terbit dan tautannya bisa Anda buka untuk melihatnya. Sebagian berupa demo dengan data contoh, keterangannya tertulis di tiap karya. Video demo tanpa suara, ketuk untuk memutar.</p>
     <div class="works">
       <div class="work"><div class="num">01</div><div>
         <h3>Virtual Office</h3>
-        <p>Kantor virtual dengan karyawan AI di Telegram.</p>
-        <div class="links"><a href="https://shelby318.github.io/virtual-office/" target="_blank" rel="noopener">Buka karya</a>
-        <a href="https://t.me/virtual_office_id_bot" target="_blank" rel="noopener">@virtual_office_id_bot</a></div>
+        <p>Kantor virtual dengan ruangan per divisi dan karyawan AI. Dibuka lewat bot Telegram; versi web untuk melihat tampilannya.</p>
+        <div class="links"><a href="https://shelby318.github.io/virtual-office/" target="_blank" rel="noopener">Buka versi web</a>
+        <a href="https://t.me/virtual_office_id_bot" target="_blank" rel="noopener">Bot Telegram @virtual_office_id_bot</a></div>
         <figure class="demo"><video controls muted playsinline preload="none" poster="demo/demo-virtual-office.jpg" src="demo/demo-virtual-office.mp4" aria-label="Video demo Virtual Office"></video><figcaption>Video demo tanpa suara. Ketuk untuk memutar.</figcaption></figure>
       </div></div>
       <div class="work"><div class="num">02</div><div>
         <h3>Sidesa</h3>
         <p>Aplikasi layanan desa di Telegram. Data warga dan nama desa yang tampil adalah contoh/simulasi.</p>
-        <div class="links"><a href="https://shelby318.github.io/sidesa/" target="_blank" rel="noopener">Buka karya</a>
-        <a href="https://t.me/sidesa_rarayhideung_bot" target="_blank" rel="noopener">@sidesa_rarayhideung_bot</a></div>
+        <div class="links"><a href="https://shelby318.github.io/sidesa/" target="_blank" rel="noopener">Buka versi web (demo)</a>
+        <a href="https://t.me/sidesa_id_bot" target="_blank" rel="noopener">Bot Telegram @sidesa_id_bot</a></div>
         <figure class="demo"><video controls muted playsinline preload="none" poster="demo/demo-sidesa.jpg" src="demo/demo-sidesa.mp4" aria-label="Video demo Sidesa"></video><figcaption>Video demo tanpa suara. Ketuk untuk memutar.</figcaption></figure>
       </div></div>
       <div class="work"><div class="num">03</div><div>
         <h3>KotaKU</h3>
-        <p>Kota 3D sebagai template promosi usaha di Telegram.</p>
-        <div class="links"><a href="https://shelby318.github.io/kotaku/" target="_blank" rel="noopener">Buka karya</a>
-        <a href="https://t.me/kotaku_id_bot" target="_blank" rel="noopener">@kotaku_id_bot</a></div>
+        <p>Kota 3D sebagai template promosi usaha: gedung kosong siap diisi pemilik usaha, dibuka lewat bot Telegram.</p>
+        <div class="links"><a href="https://shelby318.github.io/kotaku/" target="_blank" rel="noopener">Buka versi web</a>
+        <a href="https://t.me/kotaku_id_bot" target="_blank" rel="noopener">Bot Telegram @kotaku_id_bot</a></div>
         <figure class="demo"><video controls muted playsinline preload="none" poster="demo/demo-kotaku.jpg" src="demo/demo-kotaku.mp4" aria-label="Video demo KotaKU"></video><figcaption>Video demo tanpa suara. Ketuk untuk memutar.</figcaption></figure>
       </div></div>
       <div class="work"><div class="num">04</div><div>
         <h3>Kasira</h3>
-        <p>Kasir dan invoice untuk UMKM di Telegram.</p>
-        <div class="links"><a href="https://shelby318.github.io/kasira/" target="_blank" rel="noopener">Buka karya</a>
-        <a href="https://t.me/kasira_id_bot" target="_blank" rel="noopener">@kasira_id_bot</a></div>
+        <p>Kasir dan invoice untuk UMKM, dibuka lewat bot Telegram. Data tersimpan di perangkat pengguna.</p>
+        <div class="links"><a href="https://shelby318.github.io/kasira/" target="_blank" rel="noopener">Buka versi web</a>
+        <a href="https://t.me/kasira_id_bot" target="_blank" rel="noopener">Bot Telegram @kasira_id_bot</a></div>
         <figure class="demo"><video controls muted playsinline preload="none" poster="demo/demo-kasira.jpg" src="demo/demo-kasira.mp4" aria-label="Video demo Kasira"></video><figcaption>Video demo tanpa suara. Ketuk untuk memutar.</figcaption></figure>
       </div></div>
       <div class="work"><div class="num">05</div><div>
@@ -383,7 +406,7 @@
       </div></div>
       <div class="work"><div class="num">06</div><div>
         <h3>LUMI</h3>
-        <p>Satu grup chat untuk membandingkan jawaban semua akun AI Anda. Terbuka sebagai open source.</p>
+        <p>Grup chat Android untuk membandingkan jawaban beberapa akun AI Anda sekaligus. Kode sumbernya terbuka (open source) di GitHub.</p>
         <div class="links"><a href="https://github.com/shelby318/lumi" target="_blank" rel="noopener">Lihat di GitHub</a></div>
         <figure class="demo"><video controls muted playsinline preload="none" poster="demo/demo-lumi.jpg" src="demo/demo-lumi.mp4" aria-label="Video demo LUMI"></video><figcaption>Video demo tanpa suara. Ketuk untuk memutar.</figcaption></figure>
       </div></div>
@@ -405,11 +428,19 @@
       <div class="step"><div class="s-num">1</div><h3>Ceritakan kebutuhan</h3>
         <p>Kirim email berisi kebutuhan Anda. Belum tahu bentuk produknya tidak apa-apa, ceritakan masalahnya saja.</p></div>
       <div class="step"><div class="s-num">2</div><h3>Sepakati harga</h3>
-        <p>Anda menerima penawaran harga dan waktu pengerjaan. Pekerjaan dimulai setelah Anda setuju.</p></div>
+        <p>Anda menerima penawaran harga akhir dan waktu pengerjaan lewat email. Pekerjaan dimulai setelah Anda setuju dan uang muka 50% diterima (pesanan di bawah Rp25.000 dibayar penuh di awal).</p></div>
       <div class="step"><div class="s-num">3</div><h3>Produk dibuat</h3>
         <p>Produk dibuat mengikuti kebutuhan yang disepakati. Anda bisa bertanya perkembangannya lewat email.</p></div>
-      <div class="step"><div class="s-num">4</div><h3>Terima dan bayar</h3>
-        <p>Produk dikirim ke Anda. Pembayaran lewat transfer atau tunai sesuai kesepakatan.</p></div>
+      <div class="step"><div class="s-num">4</div><h3>Terima, lalu lunasi</h3>
+        <p>Hasil dikirim ke Anda untuk diperiksa. Setelah sesuai kesepakatan, pelunasan 50% dibayar lewat transfer atau tunai.</p></div>
+    </div>
+    <div class="faq">
+      <div><h3>Berapa lama email dibalas?</h3><p>Usahakan dibalas pada hari yang sama, paling lambat 1×24 jam pada hari kerja.</p></div>
+      <div><h3>Bagaimana revisinya?</h3><p>Satu kali revisi ringan termasuk harga. Perubahan besar di luar kesepakatan awal dibicarakan dan dihargai terpisah sebelum dikerjakan.</p></div>
+      <div><h3>Berkas akhir milik siapa?</h3><p>Berkas hasil pesanan menjadi milik Anda untuk dipakai, setelah pelunasan. Karya contoh di halaman ini tetap milik Shelby Solutions.</p></div>
+      <div><h3>Bagaimana dukungan setelah selesai?</h3><p>Kesalahan dari hasil yang disepakati diperbaiki tanpa biaya tambahan. Fitur baru atau perawatan berkala adalah pesanan terpisah.</p></div>
+      <div><h3>Data saya aman?</h3><p>Bahan dan data yang Anda kirim hanya dipakai untuk mengerjakan pesanan Anda, tidak dibagikan ke pihak lain.</p></div>
+      <div><h3>Bisa batal?</h3><p>Bisa, sebelum pekerjaan dimulai uang muka kembali penuh. Jika pekerjaan sudah berjalan, uang muka dipakai untuk bagian yang sudah dikerjakan.</p></div>
     </div>
   </div>
 </section>
@@ -424,11 +455,12 @@
         <input id="fName" name="name" type="text" autocomplete="name" placeholder="Nama">
         <label for="fService">Yang Anda butuhkan</label>
         <select id="fService" name="service">
+          <option selected>Produk digital — ceritakan kebutuhan Anda</option>
           <option>Video Shorts — Rp10.000–25.000</option>
           <option>Paket 5 video — Rp45.000–100.000</option>
           <option>Aplikasi Android sederhana — Rp75.000–250.000</option>
           <option>Halaman alat web — Rp50.000–150.000</option>
-          <option>Produk digital — Rp5.000–25.000</option>
+          <option>Produk digital sesuai pesanan — Rp5.000–25.000</option>
           <option>Konsultasi online — Rp12.500–25.000/sesi</option>
           <option>Lainnya, saya ceritakan di bawah</option>
         </select>
@@ -445,9 +477,9 @@
           <span id="copyMsg" style="color:var(--faint);font-size:.92rem" aria-live="polite"></span>
         </div>
         <ul>
-          <li>Harga disepakati sebelum pekerjaan dimulai.</li>
-          <li>Pembayaran transfer atau tunai.</li>
-          <li>Menerima proyek perdana dengan harga pembuka.</li>
+          <li>Harga akhir disepakati lewat email sebelum pekerjaan dimulai.</li>
+          <li>Uang muka 50%, pelunasan setelah hasil diterima. Transfer atau tunai.</li>
+          <li>Email dibalas paling lambat 1×24 jam pada hari kerja.</li>
         </ul>
       </div>
     </div>
@@ -539,7 +571,7 @@
     "lumi":           qAxis(1,0,0,90)
   };
 
-  var quat = TARGETS["virtual-office"].slice();
+  var quat = qMul(qAxis(0,1,0,-24), qAxis(1,0,0,-16)); /* sudut diam: tiga sisi terlihat */
   var current = PRODUCTS[0];
   var animId = null;
 
@@ -550,8 +582,7 @@
   function setCurrent(p){
     current = p;
     facingName.textContent = p.name;
-    openBig.textContent = p.openLabel;
-    openBig.href = p.url;
+    if (openBig){ openBig.textContent = p.openLabel; openBig.href = p.url; }
     var btns = btnsWrap.querySelectorAll("button");
     for (var i = 0; i < btns.length; i++){
       btns[i].classList.toggle("active", btns[i].getAttribute("data-id") === p.id);
