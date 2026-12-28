@@ -670,7 +670,7 @@
         <ul>
           <li>Hasilnya dibuatkan mengikuti kebutuhan Anda.</li>
           <li>Harga dan waktu disepakati di awal lewat email.</li>
-          <li>Satu kali revisi ringan termasuk harga; kesalahan dari hasil yang disepakati diperbaiki.</li>
+          <li>Satu kali revisi ringan termasuk harga; kesalahan dari hasil yang disepakati diperbaiki dalam jangka waktu yang disepakati lewat email.</li>
           <li>Batasnya apa adanya: unggah ke Play Store dan domain berbayar tidak termasuk harga.</li>
         </ul>
       </div>
@@ -753,7 +753,7 @@
       <div><h3>Bagaimana revisinya?</h3><p>Satu kali revisi ringan termasuk harga. Perubahan besar di luar kesepakatan awal dibicarakan dan dihargai terpisah sebelum dikerjakan.</p></div>
       <div><h3>Berkas akhir milik siapa?</h3><p>Setelah pembayaran lunas, berkas hasil pesanan menjadi milik Anda dengan hak pakai penuh untuk kebutuhan Anda sendiri; hak menjual ulang tidak termasuk kecuali disepakati lewat email. Karya contoh di halaman ini tetap milik Shelby Solutions.</p></div>
       <div><h3>Bagaimana dukungan setelah selesai?</h3><p>Kesalahan dari hasil yang disepakati diperbaiki tanpa biaya tambahan. Fitur baru atau perawatan berkala adalah pesanan terpisah.</p></div>
-      <div><h3>Data saya aman?</h3><p>Bahan dan data yang Anda kirim hanya dipakai untuk mengerjakan pesanan Anda, tidak dibagikan ke pihak lain.</p></div>
+      <div><h3>Data saya aman?</h3><p>Bahan dan data yang Anda kirim dipakai untuk membalas dan mengerjakan pesanan Anda, bukan dijual. Rinciannya ada di Kebijakan privasi di halaman ini.</p></div>
       <div><h3>Bisa batal?</h3><p>Bisa, sebelum pekerjaan dimulai pembayaran awal kembali penuh. Jika pekerjaan sudah berjalan, pembayaran awal dipakai untuk bagian yang sudah dikerjakan.</p></div>
     </div>
   </div>
@@ -818,9 +818,9 @@
     <h2>Tentang Shelby Solutions</h2>
     <p class="section-lead">Shelby Solutions membantu membuat produk digital dan konten kreatif mengikuti kebutuhan Anda, lewat dua divisi: Technology Solutions (aplikasi Android, website, bot Telegram, sistem digital) dan Creative Solutions (video Shorts dan konten kreatif digital). Konsultasi online adalah layanan pendukung untuk menentukan solusi. Semua pemesanan dan kesepakatan dilakukan lewat email mrtnchlls@gmail.com.</p>
     <h3 style="margin-top:28px">Kebijakan privasi</h3>
-    <p class="section-lead">Website ini tidak mengumpulkan data lewat server. Formulir di halaman ini hanya menyusun email di perangkat Anda dan membuka aplikasi email Anda; data terkirim hanya bila Anda mengirim email itu. Bahan dan data yang Anda kirim lewat email hanya dipakai untuk mengerjakan pesanan Anda dan tidak dibagikan ke pihak lain. Untuk bertanya soal data Anda, hubungi mrtnchlls@gmail.com.</p>
+    <p class="section-lead">Website ini tidak memakai analitik, piksel pelacak, atau cookie dari kode Shelby Solutions, dan formulirnya hanya menyusun email di perangkat Anda lalu membuka aplikasi email Anda; data formulir terkirim hanya bila Anda mengirim email itu. Website ini dihosting di GitHub Pages, jadi GitHub sebagai penyedia hosting dapat memproses data teknis kunjungan seperti alamat IP sesuai kebijakan GitHub. Email yang Anda kirim diproses oleh penyedia email Anda dan Gmail sebagai kotak masuk Shelby Solutions, lalu dipakai untuk membalas dan mengerjakan pesanan Anda, bukan dijual. Email pesanan tersimpan di kotak masuk untuk keperluan komunikasi pesanan; Anda dapat meminta penghapusan bahan dan email pesanan Anda lewat mrtnchlls@gmail.com.</p>
     <h3 style="margin-top:28px">Ketentuan layanan</h3>
-    <p class="section-lead">Harga akhir dan waktu pengerjaan disepakati lewat email sebelum pekerjaan dimulai. Pesanan sampai Rp25.000 dibayar penuh di awal, termasuk konsultasi yang dibayar penuh sebelum sesi; pesanan di atas Rp25.000 uang muka 50% dan pelunasan setelah hasil sesuai kesepakatan. Satu kali revisi ringan termasuk harga; perubahan besar di luar kesepakatan dihargai terpisah sebelum dikerjakan. Pembatalan sebelum pekerjaan dimulai: pembayaran awal kembali penuh; bila pekerjaan sudah berjalan, pembayaran awal dipakai untuk bagian yang sudah dikerjakan. Kesalahan dari hasil yang disepakati diperbaiki tanpa biaya tambahan. Setelah pembayaran lunas, berkas hasil pesanan menjadi milik Anda untuk kebutuhan Anda sendiri.</p>
+    <p class="section-lead">Harga akhir dan waktu pengerjaan disepakati lewat email sebelum pekerjaan dimulai. Pesanan sampai Rp25.000 dibayar penuh di awal, termasuk konsultasi yang dibayar penuh sebelum sesi; pesanan di atas Rp25.000 uang muka 50% dan pelunasan setelah hasil sesuai kesepakatan. Satu kali revisi ringan termasuk harga; perubahan besar di luar kesepakatan dihargai terpisah sebelum dikerjakan. Pembatalan sebelum pekerjaan dimulai: pembayaran awal kembali penuh; bila pekerjaan sudah berjalan, pembayaran awal dipakai untuk bagian yang sudah dikerjakan. Kesalahan dari hasil yang disepakati diperbaiki tanpa biaya tambahan dalam jangka waktu yang tertulis di halaman jasa terkait atau disepakati lewat email sebelum pekerjaan dimulai. Setelah pembayaran lunas, Anda memegang hak pakai penuh atas berkas hasil pesanan untuk kebutuhan Anda sendiri; hak menjual ulang tidak termasuk kecuali disepakati lewat email, dan karya contoh di website ini tetap milik Shelby Solutions.</p>
   </div>
 </section>
 
@@ -929,9 +929,14 @@
     }
     var faces = cube.querySelectorAll(".face");
     for (var j = 0; j < faces.length; j++){
+      var aktif = faces[j].getAttribute("data-face") === p.id;
       var link = faces[j].querySelector("a.f-open");
-      if (link) link.style.pointerEvents =
-        faces[j].getAttribute("data-face") === p.id ? "auto" : "none";
+      if (link){
+        link.style.pointerEvents = aktif ? "auto" : "none";
+        link.tabIndex = aktif ? 0 : -1;
+      }
+      faces[j].setAttribute("aria-hidden", aktif ? "false" : "true");
+      if ("inert" in faces[j]) faces[j].inert = !aktif;
     }
   }
 
