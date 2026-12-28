@@ -199,7 +199,7 @@
   }
   .face .f-top{position:relative}
   .face .f-kicker{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-  .face h3{font-size:1.55rem;letter-spacing:-.02em;line-height:1.12;margin-top:4px}
+  .face h2{font-size:1.55rem;letter-spacing:-.02em;line-height:1.12;margin-top:4px}
   .face .f-desc{position:relative;font-size:.92rem;opacity:.95;max-width:24ch}
   .face .f-bottom{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
   .face .f-handle{font-size:.8rem;font-weight:700;opacity:.95;overflow-wrap:anywhere;line-height:1.3}
@@ -303,6 +303,7 @@
     padding:12px 14px;border:1px solid #cfd9e4;border-radius:10px;background:#fff;
   }
   input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   textarea{min-height:110px;resize:vertical}
   form .btn{width:100%;justify-content:center;margin-top:20px}
   .contact-card{padding-top:6px}
@@ -321,6 +322,7 @@
   footer .brand{color:#fff}
   footer p{margin-top:10px;font-size:.95rem;max-width:40em}
   footer a{color:#fff;font-weight:700}
+  footer a:focus-visible{outline-color:#fff}
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .cube.snapping{transition:none}
@@ -464,42 +466,42 @@
           <div class="cube" id="cube" aria-label="Kubus produk Shelby Solutions, geser untuk memutar">
             <!-- sisi depan -->
             <div class="face face-vo" data-face="virtual-office">
-              <div class="f-top"><div class="f-kicker">Produk Telegram</div><h3>Virtual Office</h3></div>
+              <div class="f-top"><div class="f-kicker">Produk Telegram</div><h2>Virtual Office</h2></div>
               <p class="f-desc">Kantor virtual dengan karyawan AI, dibuka dari Telegram.</p>
               <div class="f-bottom"><span class="f-handle">Bot Telegram:<br>@virtual_office_id_bot</span>
                 <a class="f-open" href="https://shelby318.github.io/virtual-office/" target="_blank" rel="noopener">Buka versi web</a></div>
             </div>
             <!-- sisi kanan -->
             <div class="face face-sidesa" data-face="sidesa">
-              <div class="f-top"><div class="f-kicker">Produk Telegram</div><h3>Sidesa</h3></div>
+              <div class="f-top"><div class="f-kicker">Produk Telegram</div><h2>Sidesa</h2></div>
               <p class="f-desc">Aplikasi layanan desa di Telegram. Data yang tampil contoh/simulasi.</p>
               <div class="f-bottom"><span class="f-handle">Bot Telegram:<br>@sidesa_id_bot</span>
                 <a class="f-open" href="https://shelby318.github.io/sidesa/" target="_blank" rel="noopener">Buka versi web</a></div>
             </div>
             <!-- sisi belakang -->
             <div class="face face-kotaku" data-face="kotaku">
-              <div class="f-top"><div class="f-kicker">Produk Telegram</div><h3>KotaKU</h3></div>
+              <div class="f-top"><div class="f-kicker">Produk Telegram</div><h2>KotaKU</h2></div>
               <p class="f-desc">Kota 3D sebagai template promosi usaha, dibuka dari Telegram.</p>
               <div class="f-bottom"><span class="f-handle">Bot Telegram:<br>@kotaku_id_bot</span>
                 <a class="f-open" href="https://shelby318.github.io/kotaku/" target="_blank" rel="noopener">Buka versi web</a></div>
             </div>
             <!-- sisi kiri -->
             <div class="face face-kasira" data-face="kasira">
-              <div class="f-top"><div class="f-kicker">Produk Telegram</div><h3>Kasira</h3></div>
+              <div class="f-top"><div class="f-kicker">Produk Telegram</div><h2>Kasira</h2></div>
               <p class="f-desc">Kasir dan invoice untuk UMKM, dibuka dari Telegram.</p>
               <div class="f-bottom"><span class="f-handle">Bot Telegram:<br>@kasira_id_bot</span>
                 <a class="f-open" href="https://shelby318.github.io/kasira/" target="_blank" rel="noopener">Buka versi web</a></div>
             </div>
             <!-- sisi atas -->
             <div class="face face-afafa" data-face="afafa">
-              <div class="f-top"><div class="f-kicker">Channel YouTube</div><h3>Afafa Video</h3></div>
+              <div class="f-top"><div class="f-kicker">Channel YouTube</div><h2>Afafa Video</h2></div>
               <p class="f-desc">Cerita teknologi HP dalam video pendek yang sudah terbit.</p>
               <div class="f-bottom"><span class="f-handle">YouTube:<br>@afafaaivideo</span>
                 <a class="f-open" href="https://www.youtube.com/@afafaaivideo" target="_blank" rel="noopener">Buka channel</a></div>
             </div>
             <!-- sisi bawah -->
             <div class="face face-lumi" data-face="lumi">
-              <div class="f-top"><div class="f-kicker">Open source</div><h3>LUMI</h3></div>
+              <div class="f-top"><div class="f-kicker">Open source</div><h2>LUMI</h2></div>
               <p class="f-desc">Grup chat untuk membandingkan jawaban beberapa akun AI Anda sekaligus.</p>
               <div class="f-bottom"><span class="f-handle">GitHub:<br>shelby318/lumi</span>
                 <a class="f-open" href="https://github.com/shelby318/lumi" target="_blank" rel="noopener">Lihat di GitHub</a></div>
@@ -824,7 +826,7 @@
 <footer>
   <div class="wrap">
     <div class="brand">Shelby <span>Solutions</span></div>
-    <p>Produk digital yang dibuat mengikuti kebutuhan Anda.
+    <p>Shelby Solutions menyediakan layanan teknologi dan kreatif sesuai kebutuhan Anda.
       Hubungi <a href="mailto:mrtnchlls@gmail.com">mrtnchlls@gmail.com</a> untuk mulai memesan.</p>
     <p><a href="#tentang">Tentang, privasi, dan ketentuan layanan</a></p>
   </div>
