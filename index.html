@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shelby Solutions — Jasa Aplikasi Android &amp; Video Shorts</title>
-<meta name="description" content="Jasa produk digital untuk usaha kecil dan kreator: jasa aplikasi Android, jasa video Shorts, halaman alat web. Harga mulai Rp5 ribu, jelas sejak awal.">
+<title>Shelby Solutions — Technology &amp; Creative Studio</title>
+<meta name="description" content="Shelby Solutions adalah Technology &amp; Creative Studio yang mengembangkan aplikasi, website, sistem digital, dan konten kreatif untuk kebutuhan nyata.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://shelby318.github.io/shelby-solutions/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shelby Solutions">
 <meta property="og:locale" content="id_ID">
-<meta property="og:title" content="Shelby Solutions — Jasa Aplikasi Android &amp; Video Shorts">
-<meta property="og:description" content="Jasa produk digital untuk usaha kecil dan kreator: jasa aplikasi Android, jasa video Shorts, halaman alat web. Harga mulai Rp5 ribu, jelas sejak awal.">
+<meta property="og:title" content="Shelby Solutions — Technology &amp; Creative Studio">
+<meta property="og:description" content="Shelby Solutions adalah Technology &amp; Creative Studio yang mengembangkan aplikasi, website, sistem digital, dan konten kreatif untuk kebutuhan nyata.">
 <meta property="og:url" content="https://shelby318.github.io/shelby-solutions/">
 <meta property="og:image" content="https://shelby318.github.io/shelby-solutions/demo/demo-kasira.jpg">
 <meta property="og:image:alt" content="Tampilan aplikasi kasir Kasira, salah satu karya Shelby Solutions">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Shelby Solutions — Jasa Aplikasi Android &amp; Video Shorts">
-<meta name="twitter:description" content="Jasa produk digital untuk usaha kecil dan kreator: jasa aplikasi Android, jasa video Shorts, halaman alat web. Harga mulai Rp5 ribu, jelas sejak awal.">
+<meta name="twitter:title" content="Shelby Solutions — Technology &amp; Creative Studio">
+<meta name="twitter:description" content="Shelby Solutions adalah Technology &amp; Creative Studio yang mengembangkan aplikasi, website, sistem digital, dan konten kreatif untuk kebutuhan nyata.">
 <meta name="twitter:image" content="https://shelby318.github.io/shelby-solutions/demo/demo-kasira.jpg">
 <script type="application/ld+json">
 {
@@ -26,7 +26,7 @@
   "name": "Shelby Solutions",
   "url": "https://shelby318.github.io/shelby-solutions/",
   "email": "mrtnchlls@gmail.com",
-  "description": "Jasa produk digital untuk usaha kecil dan kreator: jasa aplikasi Android, jasa video Shorts, halaman alat web, produk digital, dan konsultasi online. Harga mulai Rp5 ribu, disepakati lewat email sebelum pekerjaan dimulai.",
+  "description": "Shelby Solutions mengembangkan solusi teknologi seperti aplikasi Android, website, sistem digital, bot Telegram, serta layanan kreatif seperti video Shorts dan produksi konten.",
   "areaServed": {
     "@type": "Country",
     "name": "Indonesia"
@@ -139,11 +139,20 @@
   .nav-links{display:flex;gap:22px;font-size:.95rem;font-weight:600;white-space:nowrap}
   .nav-links a{color:#fff;opacity:.92}
   .nav-links a:hover{opacity:1;text-decoration:none}
+  .brand-tagline{display:block;margin-top:2px;font-size:.72rem;line-height:1.25;letter-spacing:.08em;text-transform:uppercase;font-weight:700;opacity:.9}
+  .service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+  .service-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 4px 14px rgba(10,37,64,.05)}
+  .service-label{font-size:.75rem;font-weight:800;letter-spacing:.14em;color:var(--accent)}
+  .service-card h3{font-size:1.3rem;letter-spacing:-.02em;margin-top:10px}
+  .service-card p:not(.service-label){color:var(--muted);margin-top:10px;min-height:4.8em}
+  .service-card .btn{margin-top:18px}
+  .service-footnote{margin-top:18px;color:var(--faint);font-size:.93rem}
   @media(max-width:640px){
     nav{flex-direction:column;align-items:flex-start;gap:6px}
     .brand{font-size:1.45rem}
-    .nav-links{gap:16px;font-size:.88rem}
-    .nav-links a:nth-child(2){display:none}
+    .nav-links{gap:8px 14px;font-size:.84rem;flex-wrap:wrap;white-space:normal}
+    .service-grid{grid-template-columns:1fr}
+    .service-card p:not(.service-label){min-height:0}
     .masthead::before{height:44%}
   }
 
@@ -413,8 +422,9 @@
 <header class="masthead">
   <div class="masthead-inner wrap">
     <nav>
-      <div class="brand">Shelby <span>Solutions</span></div>
+      <div class="brand">Shelby <span>Solutions</span><small class="brand-tagline">Technology &amp; Creative Studio</small></div>
       <div class="nav-links">
+        <a href="#layanan">Layanan</a>
         <a href="#karya">Karya</a>
         <a href="#harga">Harga</a>
         <a href="#cara-pesan">Cara pesan</a>
@@ -425,17 +435,16 @@
     <div class="hero">
       <div>
         <p class="sapaan" id="sapaanWaktu">Selamat datang</p>
-        <h1>Produk digital yang dibuat mengikuti <span class="garis-gelombang">kebutuhan Anda<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q 40 4 78 12 T 153 12 T 228 12 T 297 10"/></svg></span></h1>
+        <h1>Solusi teknologi dan kreatif untuk <span class="garis-gelombang">kebutuhan nyata<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q 40 4 78 12 T 153 12 T 228 12 T 297 10"/></svg></span></h1>
         <p class="lead">
-          Shelby Solutions menyediakan jasa produk digital untuk usaha kecil dan kreator,
-          termasuk jasa aplikasi Android sederhana dan jasa video Shorts.
-          Anda ceritakan kebutuhannya, produknya dibuat mengikuti kebutuhan itu —
-          bukan paket jadi yang memaksa Anda menyesuaikan diri.
-          Karya yang sudah terbit bisa Anda buka dan lihat sendiri sebelum memesan.
+          Shelby Solutions adalah studio digital hybrid yang menggabungkan pengembangan teknologi
+          dan produksi kreatif. Kami membantu mewujudkan aplikasi, website, sistem digital,
+          bot Telegram, serta video dan konten kreatif sesuai kebutuhan Anda.
+          Lihat layanan dan karya yang tersedia sebelum memulai proyek.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#kontak">Hubungi lewat email</a>
-          <a class="btn btn-ghost" href="#karya">Lihat karya</a>
+          <a class="btn btn-primary" href="#kontak">Diskusikan proyek</a>
+          <a class="btn btn-ghost" href="#layanan">Jelajahi layanan</a>
         </div>
         <p class="hero-note">Menerima proyek perdana dengan harga pembuka. Pesanan sampai Rp25.000 dibayar penuh di awal; pesanan di atasnya uang muka 50% sebelum mulai, pelunasan setelah hasil diterima. Transfer atau tunai.</p>
       </div>
@@ -502,6 +511,29 @@
     <span>Afafa Video</span><span>LUMI</span><span>@martinshelby18</span>
   </div>
 </div>
+
+<section id="layanan" class="service-overview soft">
+  <div class="wrap">
+    <div class="kicker">Dua bidang utama</div>
+    <h2>Teknologi dan kreativitas, dalam satu studio</h2>
+    <p class="section-lead">Pilih bidang yang paling dekat dengan kebutuhan Anda. Ruang lingkup dan hasil akhir dibicarakan sebelum pekerjaan dimulai.</p>
+    <div class="service-grid">
+      <article class="service-card">
+        <p class="service-label">01 / TECHNOLOGY</p>
+        <h3>Technology Solutions</h3>
+        <p>Pengembangan aplikasi Android, website, alat digital, sistem berbasis web, bot Telegram, dan produk digital sederhana.</p>
+        <a class="btn btn-ghost btn-small" href="#harga">Lihat layanan teknologi</a>
+      </article>
+      <article class="service-card">
+        <p class="service-label">02 / CREATIVE</p>
+        <h3>Creative Solutions</h3>
+        <p>Produksi video Shorts dan konten kreatif untuk membantu usaha, kreator, dan proyek digital menyampaikan ide dengan lebih jelas.</p>
+        <a class="btn btn-ghost btn-small" href="#harga">Lihat layanan kreatif</a>
+      </article>
+    </div>
+    <p class="service-footnote">Konsultasi tersedia sebagai layanan pendukung untuk membantu menentukan bentuk solusi yang sesuai.</p>
+  </div>
+</section>
 
 <section id="harga">
   <div class="wrap">
