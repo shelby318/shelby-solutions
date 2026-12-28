@@ -133,7 +133,7 @@
   }
   .masthead-inner{position:relative;padding-bottom:8px}
 
-  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;color:#fff}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;color:#fff;text-shadow:0 1px 6px rgba(10,37,64,.4)}
   .brand{font-weight:800;font-size:1.5rem;letter-spacing:-.02em;color:#fff;white-space:nowrap}
   .brand span{opacity:.75;font-weight:600}
   .nav-links{display:flex;gap:22px;font-size:.95rem;font-weight:600;white-space:nowrap}
@@ -324,6 +324,87 @@
     html{scroll-behavior:auto}
     .cube.snapping{transition:none}
   }
+
+  /* ---------- adopsi konsep 28 Des 2026 ---------- */
+  .masthead{transition:background 1s ease}
+  .masthead::before{transition:opacity 1s ease}
+  body[data-waktu="pagi"] .masthead::before{background:linear-gradient(115deg,#b45309 0%,#d97706 28%,#0284c7 68%,#4f46e5 100%)}
+  body[data-waktu="siang"] .masthead::before{background:linear-gradient(115deg,#635bff 0%,#38bdf8 45%,#00c4b3 75%,#ffd166 100%)}
+  body[data-waktu="sore"] .masthead::before{background:linear-gradient(115deg,#7c3aed 0%,#db2777 45%,#f97316 80%,#fbbf24 100%)}
+  body[data-waktu="malam"] .masthead::before{background:linear-gradient(115deg,#1e1b4b 0%,#3730a3 40%,#0f766e 80%,#155e75 100%)}
+  .sapaan{font-weight:800;color:#fff;text-shadow:0 1px 6px rgba(10,37,64,.45);opacity:.95;margin-bottom:10px;font-size:.95rem;letter-spacing:.02em}
+  .hero h1{font-size:clamp(2rem,5.4vw,3.4rem)}
+  .garis-gelombang{position:relative;display:inline-block;white-space:nowrap}
+  .garis-gelombang svg{position:absolute;left:0;bottom:-.18em;width:100%;height:.28em;overflow:visible}
+  .garis-gelombang path{stroke:#f59e0b;stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;animation:gambar-garis 1.2s .3s ease forwards}
+  @keyframes gambar-garis{to{stroke-dashoffset:0}}
+  .kicker::before{content:"";display:inline-block;width:12px;height:12px;margin-right:9px;border-radius:3px;
+    background:linear-gradient(135deg,#635bff 0 50%,#00c4b3 50% 100%);vertical-align:-1px}
+  .kicker{position:relative;padding-bottom:8px}
+  .kicker::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent);border-radius:99px;transition:width .8s ease}
+  .tampil .kicker::after,section.tampil .kicker::after{width:64px}
+  .cube-hint .panah{display:inline-block;animation:panah-geser 1.2s ease-in-out infinite alternate;font-weight:800;color:var(--accent)}
+  @keyframes panah-geser{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+  .cube-zone.belum-disentuh .cube-stage{animation:kubus-goyang 1.6s ease-in-out 2}
+  @keyframes kubus-goyang{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.6deg)}75%{transform:rotate(1.6deg)}}
+  .cube-shadow{transition:transform .3s ease,opacity .3s ease}
+  .muncul{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .muncul.tampil{opacity:1;transform:none}
+  .btn:active,.product-btns button:active{transform:scale(.96)}
+  .demo video{transition:transform .35s ease}
+  .demo:hover video,.demo:focus-within video{transform:scale(1.02)}
+  .step .s-num{border-radius:9px;transition:transform .6s ease}
+  .step.tampil .s-num{transform:rotate(-8deg)}
+  .stiker{display:inline-block;transform:rotate(-3deg);background:#ffd166;color:#7c2d12;font-weight:800;
+    font-size:.78rem;padding:4px 10px;border-radius:6px;margin-left:10px;vertical-align:middle;box-shadow:0 3px 8px rgba(10,37,64,.15)}
+  .price-row{overflow:hidden;padding:0}
+  .price-row .isi-kartu{padding:22px}
+  .price-row img.gambar-jasa{display:block;width:100%;height:150px;object-fit:cover;object-position:center 35%}
+  .waktu-kerja{font-weight:700;color:var(--ink);font-size:.93rem;margin-top:10px}
+  .pilih-jasa{margin-top:14px}
+  .work .num{width:36px;height:36px;border-radius:9px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+  .work:nth-child(1) .num{background:#635bff}.work:nth-child(2) .num{background:#12b76a}
+  .work:nth-child(3) .num{background:#0ea5e9}.work:nth-child(4) .num{background:#f79009}
+  .work:nth-child(5) .num{background:#f04438}.work:nth-child(6) .num{background:#9e77ed}
+  .work:nth-child(7) .num{background:#0a2540}
+  .pemisah-petak{text-align:center;letter-spacing:8px;color:#c3cede;font-size:.7rem;padding:6px 0}
+  /* kuis + perkiraan */
+  .kuis,.perkiraan,.banding{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;
+    box-shadow:0 10px 28px rgba(10,37,64,.07);margin-top:34px}
+  .kuis h3,.perkiraan h3{font-size:1.25rem;letter-spacing:-.01em}
+  .kuis .tanya{margin-top:20px;font-weight:800}
+  .pilihan{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+  .pilihan button{font:inherit;font-weight:700;cursor:pointer;min-height:44px;padding:10px 16px;border-radius:999px;
+    border:1px solid var(--line);background:#fff;color:var(--muted)}
+  .pilihan button.dipilih{background:var(--accent);border-color:var(--accent);color:#fff}
+  .rekomendasi{margin-top:20px;background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:16px;display:none}
+  .rekomendasi.tampil{display:block}
+  .perkiraan .baris-pilih{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  @media(max-width:640px){.perkiraan .baris-pilih{grid-template-columns:1fr}}
+  .total-menempel{position:sticky;bottom:12px;margin-top:20px;background:#0a2540;color:#fff;border-radius:14px;
+    padding:16px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+    box-shadow:0 14px 30px rgba(10,37,64,.3)}
+  .total-menempel .angka{font-size:1.25rem;font-weight:800}
+  .total-menempel small{display:block;color:#c9d6e3;font-weight:600}
+  .banding{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;overflow:hidden}
+  @media(max-width:720px){.banding{grid-template-columns:1fr}}
+  .banding>div{padding:26px}
+  .banding>div+div{background:var(--bg-soft);border-left:1px solid var(--line)}
+  @media(max-width:720px){.banding>div+div{border-left:0;border-top:1px solid var(--line)}}
+  .banding h3{font-size:1.15rem;margin-bottom:10px}
+  .banding ul{margin-left:18px;color:var(--muted)}
+  .banding li{margin-top:6px}
+  .ajakan-besar{text-align:center;padding:70px 0 10px}
+  .ajakan-besar h2{font-size:clamp(2rem,6vw,3.6rem)}
+  .email-besar{display:inline-block;margin-top:18px;font-size:clamp(1.15rem,4.6vw,2.2rem);font-weight:800;
+    color:var(--accent);word-break:break-all;cursor:pointer;background:none;border:0;font-family:inherit}
+  .email-besar:hover{text-decoration:underline}
+  .btn.tersalin{background:#067647!important;color:#fff!important;border-color:#067647!important}
+  @media(prefers-reduced-motion:reduce){
+    .muncul{opacity:1;transform:none;transition:none}
+    .garis-gelombang path{animation:none;stroke-dashoffset:0}
+    .cube-hint .panah,.cube-zone.belum-disentuh .cube-stage{animation:none}
+  }
 </style>
 <meta name="google-site-verification" content="duW66uCYnq3YcCDckPYxY3hZ_Q4RAbR2k82ZXqaqLgA" />
 </head>
@@ -343,7 +424,8 @@
 
     <div class="hero">
       <div>
-        <h1>Produk digital yang dibuat mengikuti kebutuhan Anda</h1>
+        <p class="sapaan" id="sapaanWaktu">Selamat datang</p>
+        <h1>Produk digital yang dibuat mengikuti <span class="garis-gelombang">kebutuhan Anda<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q 40 4 78 12 T 153 12 T 228 12 T 297 10"/></svg></span></h1>
         <p class="lead">
           Shelby Solutions menyediakan jasa produk digital untuk usaha kecil dan kreator,
           termasuk jasa aplikasi Android sederhana dan jasa video Shorts.
@@ -358,7 +440,7 @@
         <p class="hero-note">Menerima proyek perdana dengan harga pembuka. Pesanan sampai Rp25.000 dibayar penuh di awal; pesanan di atasnya uang muka 50% sebelum mulai, pelunasan setelah hasil diterima. Transfer atau tunai.</p>
       </div>
 
-      <div class="cube-zone">
+      <div class="cube-zone belum-disentuh" id="cubeZone">
         <div class="cube-stage" id="cubeStage">
           <div class="cube" id="cube" aria-label="Kubus produk Shelby Solutions, geser untuk memutar">
             <!-- sisi depan -->
@@ -406,7 +488,7 @@
           </div>
         </div>
         <div class="cube-shadow" aria-hidden="true"></div>
-        <p class="cube-hint">Geser kubusnya untuk melihat produk lain.<br>
+        <p class="cube-hint"><span class="panah" aria-hidden="true">&larr;&rarr;</span> Geser kubusnya untuk melihat produk lain.<br>
           <span class="facing-label">Menghadap: <span id="facingName">Virtual Office</span></span></p>
         <div class="product-btns" id="productBtns" role="group" aria-label="Putar kubus ke produk"></div>
       </div>
@@ -424,43 +506,120 @@
 <section id="harga">
   <div class="wrap">
     <div class="kicker">Harga</div>
-    <h2>Harga jelas sejak awal</h2>
+    <h2>Harga jelas sejak awal<span class="stiker">harga pembuka</span></h2>
     <p class="section-lead">Rentang di bawah ini harga pembuka untuk proyek perdana.
       Harga akhir disepakati lewat email sebelum pekerjaan dimulai, mengikuti kebutuhan Anda.</p>
+    
+    <div class="kuis muncul" id="kuis">
+      <h3>Bingung pilih yang mana?</h3>
+      <p style="color:var(--muted);margin-top:6px">Jawab tiga pertanyaan singkat ini. Jawabannya hanya dipakai di halaman ini untuk menandai jasa yang paling masuk akal, tidak dikirim atau disimpan ke mana pun.</p>
+      <p class="tanya">1. Apa yang Anda jual atau kerjakan?</p>
+      <div class="pilihan" data-tanya="kerja">
+        <button type="button" data-nilai="produk">Produk atau jasa</button>
+        <button type="button" data-nilai="konten">Konten</button>
+        <button type="button" data-nilai="alat">Alat bantu kerja</button>
+        <button type="button" data-nilai="belum">Belum tahu</button>
+      </div>
+      <p class="tanya">2. Pengunjung atau pelanggan mau diarahkan ke mana?</p>
+      <div class="pilihan" data-tanya="arah">
+        <button type="button" data-nilai="kenal">Menonton atau mengenal</button>
+        <button type="button" data-nilai="pesan">Memesan atau menghubungi</button>
+        <button type="button" data-nilai="pakai">Memakai alat</button>
+        <button type="button" data-nilai="belum">Belum tahu</button>
+      </div>
+      <p class="tanya">3. Anggaran kasarnya?</p>
+      <div class="pilihan" data-tanya="anggaran">
+        <button type="button" data-nilai="kecil">Di bawah Rp25.000</button>
+        <button type="button" data-nilai="sedang">Rp25.000–100.000</button>
+        <button type="button" data-nilai="besar">Di atas Rp100.000</button>
+        <button type="button" data-nilai="belum">Belum tahu</button>
+      </div>
+      <div class="rekomendasi" id="rekomendasi" aria-live="polite"></div>
+    </div>
     <div class="price-list">
-      <div class="price-row"><h3>Jasa video Shorts</h3><span class="price">Rp10.000–25.000</span>
+      <div class="price-row muncul" data-jasa="video"><img class="gambar-jasa" src="demo/demo-afafa-video.jpg" alt="Poster video Afafa Video, karya asli Shelby Solutions" loading="lazy"><div class="isi-kartu"><h3>Jasa video Shorts</h3><span class="price">Rp10.000–25.000</span>
         <p>Satu video pendek vertikal siap terbit untuk usaha atau kreator.</p>
         <ul><li>Durasi sampai 60 detik, termasuk naskah singkat dan teks di layar.</li>
         <li>Suara narasi buatan AI atau musik latar, disepakati sebelum dibuat. Judul dan keterangan unggahan termasuk harga.</li>
         <li>Satu kali revisi ringan; berkas akhir MP4 dikirim lewat email/tautan unduh.</li>
-        <li>Harga bawah: bahan dari Anda, konsep sederhana. Harga atas: konsep, naskah, dan visual dibuatkan.</li></ul><p class="detail-link"><a href="jasa-video-shorts.html">Lihat detail jasa video Shorts &rarr;</a></p></div>
-      <div class="price-row"><h3>Paket 5 video</h3><span class="price">Rp45.000–100.000</span>
+        <li>Harga bawah: bahan dari Anda, konsep sederhana. Harga atas: konsep, naskah, dan visual dibuatkan.</li></ul><p class="waktu-kerja">Waktu pengerjaan: 2–5 hari.</p><button class="btn btn-ghost btn-small pilih-jasa" type="button" data-pilih="video">Pilih jasa ini</button><p class="detail-link"><a href="jasa-video-shorts.html">Lihat detail jasa video Shorts &rarr;</a></p></div></div>
+      <div class="price-row muncul" data-jasa="paket"><img class="gambar-jasa" src="demo/demo-tiktok.jpg" alt="Poster video TikTok @martinshelby18, karya asli Shelby Solutions" loading="lazy"><div class="isi-kartu"><h3>Paket 5 video</h3><span class="price">Rp45.000–100.000</span>
         <p>Lima video pendek dalam satu tema yang sama, misalnya satu produk atau satu seri konten.</p>
         <ul><li>Ketentuan tiap video sama seperti Video Shorts di atas.</li>
         <li>Satu kali revisi ringan per video; berkas akhir MP4.</li>
-        <li>Harga ditentukan kerumitan tema dan seberapa banyak bahan dari Anda.</li></ul><p class="detail-link"><a href="jasa-video-shorts.html">Lihat detail paket video Shorts &rarr;</a></p></div>
-      <div class="price-row"><h3>Jasa aplikasi Android sederhana</h3><span class="price">Rp75.000–250.000</span>
+        <li>Harga ditentukan kerumitan tema dan seberapa banyak bahan dari Anda.</li></ul><p class="waktu-kerja">Waktu pengerjaan: 5–10 hari.</p><button class="btn btn-ghost btn-small pilih-jasa" type="button" data-pilih="paket">Pilih jasa ini</button><p class="detail-link"><a href="jasa-video-shorts.html">Lihat detail paket video Shorts &rarr;</a></p></div></div>
+      <div class="price-row muncul" data-jasa="android"><img class="gambar-jasa" src="demo/demo-kasira.jpg" alt="Tampilan aplikasi Kasira, karya asli Shelby Solutions" loading="lazy"><div class="isi-kartu"><h3>Jasa aplikasi Android sederhana</h3><span class="price">Rp75.000–250.000</span>
         <p>Aplikasi Android sederhana mengikuti kebutuhan usaha Anda, berkas akhir berupa APK.</p>
         <ul><li>Termasuk: tampilan dan fungsi inti yang disepakati, data tersimpan di HP pengguna.</li>
         <li>Tidak termasuk: login banyak pengguna, server/database online, pembayaran online, unggah ke Play Store, dan perawatan berkala. Itu dibicarakan terpisah bila dibutuhkan.</li>
-        <li>Harga ditentukan jumlah layar dan kerumitan fungsi.</li></ul><p class="detail-link"><a href="jasa-aplikasi-android.html">Lihat detail jasa aplikasi Android &rarr;</a></p></div>
-      <div class="price-row"><h3>Jasa halaman alat web</h3><span class="price">Rp50.000–150.000</span>
+        <li>Harga ditentukan jumlah layar dan kerumitan fungsi.</li></ul><p class="waktu-kerja">Waktu pengerjaan: 7–21 hari.</p><button class="btn btn-ghost btn-small pilih-jasa" type="button" data-pilih="android">Pilih jasa ini</button><p class="detail-link"><a href="jasa-aplikasi-android.html">Lihat detail jasa aplikasi Android &rarr;</a></p></div></div>
+      <div class="price-row muncul" data-jasa="web"><img class="gambar-jasa" src="demo/demo-kotaku.jpg" alt="Tampilan KotaKU, karya asli Shelby Solutions" loading="lazy"><div class="isi-kartu"><h3>Jasa halaman alat web</h3><span class="price">Rp50.000–150.000</span>
         <p>Satu halaman web berisi alat yang bisa langsung dipakai, misalnya kalkulator, formulir, atau pencatat.</p>
         <ul><li>Bisa dibuka dari HP dan komputer; data tersimpan di perangkat pengguna.</li>
         <li>Hosting gratis bisa dibantu pasang; domain berbayar dan server khusus tidak termasuk harga.</li>
-        <li>Harga ditentukan kerumitan alat dan tampilannya.</li></ul><p class="detail-link"><a href="jasa-halaman-alat-web.html">Lihat detail jasa halaman alat web &rarr;</a></p></div>
-      <div class="price-row"><h3>Jasa produk digital</h3><span class="price">Rp5.000–25.000</span>
+        <li>Harga ditentukan kerumitan alat dan tampilannya.</li></ul><p class="waktu-kerja">Waktu pengerjaan: 5–14 hari.</p><button class="btn btn-ghost btn-small pilih-jasa" type="button" data-pilih="web">Pilih jasa ini</button><p class="detail-link"><a href="jasa-halaman-alat-web.html">Lihat detail jasa halaman alat web &rarr;</a></p></div></div>
+      <div class="price-row muncul" data-jasa="produk"><img class="gambar-jasa" src="demo/demo-lumi.jpg" alt="Tampilan LUMI, karya asli Shelby Solutions" loading="lazy"><div class="isi-kartu"><h3>Jasa produk digital</h3><span class="price">Rp5.000–25.000</span>
         <p>Produk digital yang dibuat mengikuti pesanan Anda, misalnya berkas siap pakai, templat, atau materi digital sederhana.</p>
         <ul><li>Bentuk dan isi disepakati dulu lewat email sebelum dibuat.</li>
         <li>Berkas akhir dikirim lewat email/tautan unduh. Setelah pembayaran lunas Anda memegang hak pakai penuh untuk kebutuhan Anda sendiri; hak menjual ulang tidak termasuk kecuali disepakati lewat email.</li>
-        <li>Harga ditentukan isi dan kerumitan produknya.</li></ul><p class="detail-link"><a href="jasa-produk-digital.html">Lihat detail jasa produk digital &rarr;</a></p></div>
-      <div class="price-row"><h3>Konsultasi online</h3><span class="price">Rp12.500–25.000<span style="font-weight:600;color:var(--faint)">/sesi</span></span>
+        <li>Harga ditentukan isi dan kerumitan produknya.</li></ul><p class="waktu-kerja">Waktu pengerjaan: 3–10 hari.</p><button class="btn btn-ghost btn-small pilih-jasa" type="button" data-pilih="produk">Pilih jasa ini</button><p class="detail-link"><a href="jasa-produk-digital.html">Lihat detail jasa produk digital &rarr;</a></p></div></div>
+      <div class="price-row muncul" data-jasa="konsultasi"><img class="gambar-jasa" src="demo/demo-virtual-office.jpg" alt="Tampilan Virtual Office, karya asli Shelby Solutions" loading="lazy"><div class="isi-kartu"><h3>Konsultasi online</h3><span class="price">Rp12.500–25.000<span style="font-weight:600;color:var(--faint)">/sesi</span></span>
         <p>Satu sesi konsultasi online soal kebutuhan digital Anda.</p>
         <ul><li>Durasi sampai 45 menit lewat chat/panggilan yang disepakati.</li>
         <li>Hasil sesi: saran langkah konkret dan perkiraan kebutuhan/biaya, dirangkum lewat email.</li>
-        <li>Harga ditentukan kedalaman bahasan.</li></ul><p class="detail-link"><a href="konsultasi-produk-digital.html">Lihat detail konsultasi produk digital &rarr;</a></p></div>
+        <li>Harga ditentukan kedalaman bahasan.</li></ul><p class="waktu-kerja">Jadwal sesi 1–3 hari setelah pembayaran diterima, sesi sampai 45 menit.</p><button class="btn btn-ghost btn-small pilih-jasa" type="button" data-pilih="konsultasi">Pilih jasa ini</button><p class="detail-link"><a href="konsultasi-produk-digital.html">Lihat detail konsultasi produk digital &rarr;</a></p></div></div>
     </div>
+    <p class="price-note">Waktu pengerjaan di tiap kartu adalah kisaran; waktu pasti disepakati lewat email sebelum mulai.</p>
     <p class="price-note">Rentang di atas adalah patokan. Harga akhir selalu disepakati lewat email sebelum pekerjaan dimulai dan tidak berubah di tengah jalan kecuali Anda meminta tambahan. Pembayaran: pesanan sampai Rp25.000 dibayar penuh di awal, termasuk konsultasi. Pesanan di atas Rp25.000: uang muka 50% sebelum mulai, pelunasan 50% setelah hasil diterima. Lewat transfer atau tunai.</p>
+    <div class="perkiraan muncul" id="perkiraan">
+      <h3>Perkiraan harga</h3>
+      <p style="color:var(--muted);margin-top:6px">Pilih jasa dan tingkat kerumitannya. Perkiraan tampil sebagai rentang yang sama dengan harga di kartu atas, bukan angka pasti. Harga akhir disepakati lewat email sebelum pekerjaan dimulai.</p>
+      <div class="baris-pilih">
+        <div>
+          <label for="pilihJasa">Jasa</label>
+          <select id="pilihJasa">
+            <option value="video">Video Shorts — Rp10.000–25.000</option>
+            <option value="paket">Paket 5 video — Rp45.000–100.000</option>
+            <option value="android">Aplikasi Android sederhana — Rp75.000–250.000</option>
+            <option value="web">Halaman alat web — Rp50.000–150.000</option>
+            <option value="produk" selected>Produk digital sesuai pesanan — Rp5.000–25.000</option>
+            <option value="konsultasi">Konsultasi online — Rp12.500–25.000/sesi</option>
+          </select>
+        </div>
+        <div>
+          <label for="pilihRumit">Tingkat kerumitan</label>
+          <select id="pilihRumit">
+            <option value="sederhana" selected>Sederhana (harga bawah)</option>
+            <option value="rumit">Lebih rumit (harga atas)</option>
+          </select>
+        </div>
+      </div>
+      <div class="total-menempel" aria-live="polite">
+        <div><small>Perkiraan rentang harga</small><span class="angka" id="totalAngka">Rp5.000–25.000</span></div>
+        <button class="btn btn-primary" type="button" id="kirimPerkiraan">Kirim lewat email</button>
+      </div>
+      <p style="color:var(--faint);font-size:.92rem;margin-top:12px">Tombol itu mengisi formulir email di bawah dengan jasa terpilih, jawaban kuis bila ada, dan perkiraan rentangnya. Anda tinggal menambahkan kebutuhan Anda lalu mengirimnya.</p>
+    </div>
+
+    <div class="banding muncul" aria-label="Perbandingan buat sendiri dan lewat Shelby Solutions">
+      <div>
+        <h3>Buat sendiri</h3>
+        <ul>
+          <li>Bisa gratis dengan alat yang sudah ada.</li>
+          <li>Makan waktu belajar, mencoba, dan memperbaiki sendiri.</li>
+          <li>Hasil dan waktunya Anda tanggung sendiri.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lewat Shelby Solutions</h3>
+        <ul>
+          <li>Hasilnya dibuatkan mengikuti kebutuhan Anda.</li>
+          <li>Harga dan waktu disepakati di awal lewat email.</li>
+          <li>Satu kali revisi ringan termasuk harga; kesalahan dari hasil yang disepakati diperbaiki.</li>
+          <li>Batasnya apa adanya: unggah ke Play Store dan domain berbayar tidak termasuk harga.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -470,47 +629,47 @@
     <h2>Karya yang sudah terbit</h2>
     <p class="section-lead">Setiap karya di bawah ini sudah terbit dan tautannya bisa Anda buka untuk melihatnya. Sebagian berupa demo dengan data contoh, keterangannya tertulis di tiap karya. Video demo tanpa suara, ketuk untuk memutar.</p>
     <div class="works">
-      <div class="work"><div class="num">01</div><div>
+      <div class="work muncul"><div class="num">01</div><div>
         <h3>Virtual Office</h3>
         <p>Kantor virtual dengan ruangan per divisi dan karyawan AI. Dibuka lewat bot Telegram; versi web untuk melihat tampilannya.</p>
         <div class="links"><a href="https://shelby318.github.io/virtual-office/" target="_blank" rel="noopener">Buka versi web</a>
         <a href="https://t.me/virtual_office_id_bot" target="_blank" rel="noopener">Bot Telegram @virtual_office_id_bot</a></div>
         <figure class="demo"><video controls muted playsinline preload="none" poster="demo/demo-virtual-office.jpg" src="demo/demo-virtual-office.mp4" aria-label="Video demo Virtual Office"></video><figcaption>Video demo tanpa suara. Ketuk untuk memutar.</figcaption></figure>
       </div></div>
-      <div class="work"><div class="num">02</div><div>
+      <div class="work muncul"><div class="num">02</div><div>
         <h3>Sidesa</h3>
         <p>Aplikasi layanan desa di Telegram. Data warga dan nama desa yang tampil adalah contoh/simulasi.</p>
         <div class="links"><a href="https://shelby318.github.io/sidesa/" target="_blank" rel="noopener">Buka versi web (demo)</a>
         <a href="https://t.me/sidesa_id_bot" target="_blank" rel="noopener">Bot Telegram @sidesa_id_bot</a></div>
         <figure class="demo"><video controls muted playsinline preload="none" poster="demo/demo-sidesa.jpg" src="demo/demo-sidesa.mp4" aria-label="Video demo Sidesa"></video><figcaption>Video demo tanpa suara. Ketuk untuk memutar.</figcaption></figure>
       </div></div>
-      <div class="work"><div class="num">03</div><div>
+      <div class="work muncul"><div class="num">03</div><div>
         <h3>KotaKU</h3>
         <p>Kota 3D sebagai template promosi usaha: gedung kosong siap diisi pemilik usaha, dibuka lewat bot Telegram.</p>
         <div class="links"><a href="https://shelby318.github.io/kotaku/" target="_blank" rel="noopener">Buka versi web</a>
         <a href="https://t.me/kotaku_id_bot" target="_blank" rel="noopener">Bot Telegram @kotaku_id_bot</a></div>
         <figure class="demo"><video controls muted playsinline preload="none" poster="demo/demo-kotaku.jpg" src="demo/demo-kotaku.mp4" aria-label="Video demo KotaKU"></video><figcaption>Video demo tanpa suara. Ketuk untuk memutar.</figcaption></figure>
       </div></div>
-      <div class="work"><div class="num">04</div><div>
+      <div class="work muncul"><div class="num">04</div><div>
         <h3>Kasira</h3>
         <p>Kasir dan invoice untuk UMKM, dibuka lewat bot Telegram. Data tersimpan di perangkat pengguna.</p>
         <div class="links"><a href="https://shelby318.github.io/kasira/" target="_blank" rel="noopener">Buka versi web</a>
         <a href="https://t.me/kasira_id_bot" target="_blank" rel="noopener">Bot Telegram @kasira_id_bot</a></div>
         <figure class="demo"><video controls muted playsinline preload="none" poster="demo/demo-kasira.jpg" src="demo/demo-kasira.mp4" aria-label="Video demo Kasira"></video><figcaption>Video demo tanpa suara. Ketuk untuk memutar.</figcaption></figure>
       </div></div>
-      <div class="work"><div class="num">05</div><div>
+      <div class="work muncul"><div class="num">05</div><div>
         <h3>Afafa Video</h3>
         <p>Channel YouTube cerita teknologi HP, video pendeknya sudah terbit.</p>
         <div class="links"><a href="https://www.youtube.com/@afafaaivideo" target="_blank" rel="noopener">Buka channel</a></div>
         <figure class="demo"><video controls muted playsinline preload="none" poster="demo/demo-afafa-video.jpg" src="demo/demo-afafa-video.mp4" aria-label="Video demo Afafa Video"></video><figcaption>Video demo tanpa suara. Ketuk untuk memutar.</figcaption></figure>
       </div></div>
-      <div class="work"><div class="num">06</div><div>
+      <div class="work muncul"><div class="num">06</div><div>
         <h3>LUMI</h3>
         <p>Grup chat Android untuk membandingkan jawaban beberapa akun AI Anda sekaligus. Kode sumbernya terbuka (open source) di GitHub.</p>
         <div class="links"><a href="https://github.com/shelby318/lumi" target="_blank" rel="noopener">Lihat di GitHub</a></div>
         <figure class="demo"><video controls muted playsinline preload="none" poster="demo/demo-lumi.jpg" src="demo/demo-lumi.mp4" aria-label="Video demo LUMI"></video><figcaption>Video demo tanpa suara. Ketuk untuk memutar.</figcaption></figure>
       </div></div>
-      <div class="work"><div class="num">07</div><div>
+      <div class="work muncul"><div class="num">07</div><div>
         <h3>TikTok @martinshelby18</h3>
         <p>Video pendek teknologi HP dan karya digital lainnya.</p>
         <div class="links"><a href="https://www.tiktok.com/@martinshelby18" target="_blank" rel="noopener">Buka TikTok</a></div>
@@ -525,13 +684,13 @@
     <div class="kicker">Cara pesan</div>
     <h2>Empat langkah, lewat email</h2>
     <div class="steps">
-      <div class="step"><div class="s-num">1</div><h3>Ceritakan kebutuhan</h3>
+      <div class="step muncul"><div class="s-num">1</div><h3>Ceritakan kebutuhan</h3>
         <p>Kirim email berisi kebutuhan Anda. Belum tahu bentuk produknya tidak apa-apa, ceritakan masalahnya saja.</p></div>
-      <div class="step"><div class="s-num">2</div><h3>Sepakati harga</h3>
+      <div class="step muncul"><div class="s-num">2</div><h3>Sepakati harga</h3>
         <p>Anda menerima penawaran harga akhir dan waktu pengerjaan lewat email. Pekerjaan dimulai setelah Anda setuju dan pembayaran awal diterima: pesanan sampai Rp25.000 dibayar penuh di awal, termasuk konsultasi yang dibayar penuh sebelum sesi; pesanan di atas Rp25.000 cukup uang muka 50%.</p></div>
-      <div class="step"><div class="s-num">3</div><h3>Produk dibuat</h3>
+      <div class="step muncul"><div class="s-num">3</div><h3>Produk dibuat</h3>
         <p>Produk dibuat mengikuti kebutuhan yang disepakati. Anda bisa bertanya perkembangannya lewat email.</p></div>
-      <div class="step"><div class="s-num">4</div><h3>Terima hasilnya</h3>
+      <div class="step muncul"><div class="s-num">4</div><h3>Terima hasilnya</h3>
         <p>Hasil dikirim ke Anda untuk diperiksa. Pelunasan 50% hanya untuk pesanan di atas Rp25.000, dibayar setelah hasil sesuai kesepakatan; pesanan sampai Rp25.000 dan konsultasi sudah lunas di awal.</p></div>
     </div>
     <div class="faq">
@@ -583,6 +742,15 @@
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="soft" style="padding-top:0">
+  <div class="wrap ajakan-besar">
+    <h2>Mau dibuatkan sesuatu?</h2>
+    <p style="color:var(--muted);margin-top:10px">Ketuk alamat email di bawah ini untuk menyalinnya, lalu ceritakan kebutuhan Anda.</p>
+    <button class="email-besar" id="emailBesar" type="button">mrtnchlls@gmail.com</button>
+    <p id="emailBesarMsg" style="color:var(--faint);margin-top:8px" aria-live="polite"></p>
   </div>
 </section>
 
@@ -825,6 +993,166 @@
       catch(err){ copyMsg.textContent = mail; }
       document.body.removeChild(ta);
     }
+  });
+
+  /* --- gradasi mengikuti waktu + sapaan --- */
+  (function(){
+    var jam = new Date().getHours();
+    var waktu = jam < 5 ? "malam" : jam < 11 ? "pagi" : jam < 15 ? "siang" : jam < 19 ? "sore" : "malam";
+    document.body.setAttribute("data-waktu", waktu);
+    var sapaan = {pagi:"Selamat pagi", siang:"Selamat siang", sore:"Selamat sore", malam:"Selamat malam"}[waktu];
+    var el = document.getElementById("sapaanWaktu");
+    if (el) el.textContent = sapaan;
+  })();
+
+  /* petunjuk kubus berhenti begitu disentuh */
+  var cubeZone = document.getElementById("cubeZone");
+  if (cubeZone) cube.addEventListener("pointerdown", function(){
+    cubeZone.classList.remove("belum-disentuh");
+  }, {once:true});
+
+  /* animasi muncul saat digulir */
+  (function(){
+    var els = document.querySelectorAll(".muncul, section");
+    if (!("IntersectionObserver" in window) ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      els.forEach(function(e){ e.classList.add("tampil"); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("tampil"); io.unobserve(en.target); }
+      });
+    }, {threshold:.12});
+    els.forEach(function(e){ io.observe(e); });
+  })();
+
+  /* --- kuis, perkiraan harga, formulir --- */
+  var JASA = {
+    video:{nama:"Video Shorts", rentang:"Rp10.000–25.000", form:"Video Shorts — Rp10.000–25.000"},
+    paket:{nama:"Paket 5 video", rentang:"Rp45.000–100.000", form:"Paket 5 video — Rp45.000–100.000"},
+    android:{nama:"Aplikasi Android sederhana", rentang:"Rp75.000–250.000", form:"Aplikasi Android sederhana — Rp75.000–250.000"},
+    web:{nama:"Halaman alat web", rentang:"Rp50.000–150.000", form:"Halaman alat web — Rp50.000–150.000"},
+    produk:{nama:"Produk digital sesuai pesanan", rentang:"Rp5.000–25.000", form:"Produk digital sesuai pesanan — Rp5.000–25.000"},
+    konsultasi:{nama:"Konsultasi online", rentang:"Rp12.500–25.000/sesi", form:"Konsultasi online — Rp12.500–25.000/sesi"}
+  };
+  var jawabanKuis = {};
+  var pilihJasa = document.getElementById("pilihJasa");
+  var pilihRumit = document.getElementById("pilihRumit");
+  var totalAngka = document.getElementById("totalAngka");
+
+  function perbaruiTotal(){
+    var j = JASA[pilihJasa.value];
+    totalAngka.textContent = j.rentang +
+      (pilihRumit.value === "rumit" ? " (cenderung harga atas)" : " (cenderung harga bawah)");
+  }
+  if (pilihJasa){
+    pilihJasa.addEventListener("change", perbaruiTotal);
+    pilihRumit.addEventListener("change", perbaruiTotal);
+    perbaruiTotal();
+  }
+
+  function pilihJasaIni(key, gulir){
+    if (pilihJasa) pilihJasa.value = key;
+    perbaruiTotal();
+    var f = document.getElementById("fService");
+    if (f) f.value = JASA[key].form;
+    if (gulir) document.getElementById("perkiraan").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  document.querySelectorAll("[data-pilih]").forEach(function(b){
+    b.addEventListener("click", function(){ pilihJasaIni(b.getAttribute("data-pilih"), true); });
+  });
+
+  function rekomendasiKuis(){
+    var belum = ["kerja","arah","anggaran"].filter(function(k){ return jawabanKuis[k] === "belum"; }).length;
+    if (Object.keys(jawabanKuis).length < 3) return;
+    var key, alasan;
+    if (belum >= 2){
+      key = "konsultasi";
+      alasan = "Karena beberapa jawaban masih belum tahu, satu sesi konsultasi membantu menentukan bentuk produk dan perkiraan biayanya dulu.";
+    } else if (jawabanKuis.kerja === "konten" || jawabanKuis.arah === "kenal"){
+      key = jawabanKuis.anggaran === "kecil" ? "video" : "paket";
+      alasan = "Karena kebutuhan Anda soal konten yang ditonton orang, video pendek paling langsung menjawabnya.";
+    } else if (jawabanKuis.kerja === "alat" || jawabanKuis.arah === "pakai"){
+      key = jawabanKuis.anggaran === "besar" ? "android" : "web";
+      alasan = "Karena Anda butuh alat yang dipakai, halaman alat web atau aplikasi sederhana paling masuk akal.";
+    } else if (jawabanKuis.anggaran === "kecil"){
+      key = "produk";
+      alasan = "Karena anggarannya di bawah Rp25.000, produk digital sesuai pesanan paling masuk akal.";
+    } else {
+      key = "web";
+      alasan = "Karena pelanggan diarahkan memesan atau menghubungi, halaman alat web bisa jadi pintu masuknya.";
+    }
+    var kotak = document.getElementById("rekomendasi");
+    kotak.innerHTML = "<strong>Yang paling masuk akal: " + JASA[key].nama + " (" + JASA[key].rentang + ").</strong><br>" +
+      alasan + '<br><button class="btn btn-primary btn-small" type="button" id="pakaiRekomendasi" style="margin-top:12px">Pakai jasa ini</button>';
+    kotak.classList.add("tampil");
+    document.getElementById("pakaiRekomendasi").addEventListener("click", function(){
+      pilihJasaIni(key, true);
+    });
+  }
+  document.querySelectorAll(".pilihan").forEach(function(grup){
+    grup.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click", function(){
+        grup.querySelectorAll("button").forEach(function(x){ x.classList.remove("dipilih"); });
+        b.classList.add("dipilih");
+        jawabanKuis[grup.getAttribute("data-tanya")] = b.getAttribute("data-nilai");
+        rekomendasiKuis();
+      });
+    });
+  });
+
+  var kirimPerkiraan = document.getElementById("kirimPerkiraan");
+  if (kirimPerkiraan) kirimPerkiraan.addEventListener("click", function(){
+    var key = pilihJasa.value;
+    pilihJasaIni(key, false);
+    var need = document.getElementById("fNeed");
+    var baris = ["Jasa terpilih: " + JASA[key].nama,
+      "Perkiraan rentang harga: " + JASA[key].rentang +
+        (pilihRumit.value === "rumit" ? " (lebih rumit, cenderung harga atas)" : " (sederhana, cenderung harga bawah)")];
+    if (Object.keys(jawabanKuis).length){
+      var label = {kerja:"Yang dijual/dikerjakan", arah:"Pengunjung diarahkan", anggaran:"Anggaran kasar"};
+      Object.keys(jawabanKuis).forEach(function(k){ baris.push(label[k] + ": " + jawabanKuis[k]); });
+    }
+    baris.push("", "Kebutuhan saya: ");
+    need.value = baris.join("\n");
+    document.getElementById("kontak").scrollIntoView({behavior:"smooth", block:"start"});
+    setTimeout(function(){ need.focus(); }, 600);
+  });
+
+  /* salin email: tombol berubah hijau "Tersalin" */
+  function salinEmail(tombol, pesanEl){
+    var mail = "mrtnchlls@gmail.com";
+    var teksAwal = tombol.textContent;
+    function done(){
+      tombol.classList.add("tersalin");
+      tombol.textContent = "Tersalin";
+      if (pesanEl) pesanEl.textContent = "Alamat email tersalin.";
+      setTimeout(function(){
+        tombol.classList.remove("tersalin");
+        tombol.textContent = teksAwal;
+        if (pesanEl) pesanEl.textContent = "";
+      }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(mail).then(done, function(){ if (pesanEl) pesanEl.textContent = mail; });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = mail; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(err){ if (pesanEl) pesanEl.textContent = mail; }
+      document.body.removeChild(ta);
+    }
+  }
+  var tombolSalin = document.getElementById("copyMail");
+  if (tombolSalin){
+    var klon = tombolSalin.cloneNode(true);
+    tombolSalin.parentNode.replaceChild(klon, tombolSalin);
+    klon.addEventListener("click", function(){ salinEmail(klon, copyMsg); });
+  }
+  var emailBesar = document.getElementById("emailBesar");
+  if (emailBesar) emailBesar.addEventListener("click", function(){
+    salinEmail(emailBesar, document.getElementById("emailBesarMsg"));
   });
 })();
 </script>
